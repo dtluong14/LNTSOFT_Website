@@ -28,13 +28,13 @@ import type {
   ShowcaseImage,
   ShowcaseWorkflowStep,
 } from '@/components/common/ModuleShowcaseModal'
-import sampleOrderScreen1 from '@/assets/components/industryPage/AI_INSIGHT/AI_Insight1.png'
-import sampleOrderScreen2 from '@/assets/components/industryPage/AI_INSIGHT/AI_Insight2.png'
-import sampleOrderScreen3 from '@/assets/components/industryPage/AI_INSIGHT/AI_Insight3.png'
-import sampleOrderScreen4 from '@/assets/components/industryPage/AI_INSIGHT/AI_Insight4.png'
-import sampleOrderScreen5 from '@/assets/components/industryPage/Smart_Factory/1.png'
-import sampleOrderScreen6 from '@/assets/components/industryPage/Smart_Factory/2.png'
-import sampleOrderScreen7 from '@/assets/components/industryPage/Smart_Factory/4.png'
+import odermanagement1 from '@/assets/components/industryPage/ListModule/1_OrderManagement/pic1.png'
+import odermanagement2 from '@/assets/components/industryPage/ListModule/1_OrderManagement/pic2.png'
+import odermanagement3 from '@/assets/components/industryPage/ListModule/1_OrderManagement/pic3.png'
+import odermanagement4 from '@/assets/components/industryPage/ListModule/1_OrderManagement/pic4.png'
+import odermanagement5 from '@/assets/components/industryPage/ListModule/1_OrderManagement/pic5.png'
+import odermanagement6 from '@/assets/components/industryPage/ListModule/1_OrderManagement/pic6.png'
+import odermanagement7 from '@/assets/components/industryPage/ListModule/1_OrderManagement/pic7.png'
 
 export type { ShowcaseImage, ShowcaseWorkflowStep }
 
@@ -69,46 +69,45 @@ export const apparelModulesData: ApparelModuleDetail[] = [
     icon: Briefcase,
     title: 'Garment Order Management System',
     description:
-      'Centralized sales order processing across block, forecast, and confirmed buyer POs with real-time execution monitoring, revenue forecasting, and document control.',
+      'A comprehensive order management solution designed to manage the entire order lifecycle. It provides real-time order visibility and effective monitoring to ensure on-time delivery.',
     images: [
       {
-        src: sampleOrderScreen1,
+        src: odermanagement1,
         title: 'Order Analysis Reports & Dashboard',
         caption: 'Centralized order performance & KPI overview',
       },
       {
-        src: sampleOrderScreen2,
+        src: odermanagement2,
         title: 'Order Revenue Forecast Analysis',
         caption: 'Projected vs confirmed order revenue analytics',
       },
       {
-        src: sampleOrderScreen3,
+        src: odermanagement3,
         title: 'Material & Production Master Planning',
         caption: 'Synchronized style item & capacity demand planning',
       },
       {
-        src: sampleOrderScreen4,
+        src: odermanagement4,
         title: 'Order Status Monitoring & Control',
         caption: 'End-to-end milestone and delivery tracking',
       },
       {
-        src: sampleOrderScreen5,
+        src: odermanagement5,
         title: 'Order Execution Management',
         caption: 'Live shop-floor order allocation & line throughput',
       },
       {
-        src: sampleOrderScreen6,
+        src: odermanagement6,
         title: 'Order Notification & Alerts',
         caption: 'Automated variance warnings & escalation logs',
       },
       {
-        src: sampleOrderScreen7,
+        src: odermanagement7,
         title: 'Order Work Notes & Document Management',
         caption: 'Mobile & cross-department order notes & approvals',
       },
     ],
     features: [
-      'Finished Good Style Item Management',
       'Block/Projection Order Management',
       'Forecast Order Management',
       'Confirmed Order Management',
@@ -120,7 +119,7 @@ export const apparelModulesData: ApparelModuleDetail[] = [
       'Order Notification & Alerts',
       'Order Work Notes & Document Management',
     ],
-    workflowTitle: 'Order Management Workflow',
+    workflowTitle: 'Workflow Management',
     workflowSteps: [
       {
         step: 1,

@@ -52,25 +52,26 @@ interface ModuleShowcaseModalProps {
 
 const CARD_TILTS_DEG = [-4.5, 3, -2.5, 3.5, -3.5, 2.5, -3, 4]
 
-function toShowcaseImage(img: string | ShowcaseImage): ShowcaseImage | null {
+function extractImageSrc(img: string | ShowcaseImage): string | null {
   if (typeof img === 'string') {
-    return img.trim() ? { src: img } : null
+    const trimmed = img.trim()
+    return trimmed || null
   }
-  return img?.src ? img : null
+  return img?.src?.trim() || null
 }
 
-function collectAllImages(item: ShowcaseModalItem): ShowcaseImage[] {
-  const result: ShowcaseImage[] = []
-  if (item.image) {
-    result.push({ src: item.image, title: item.fullName })
+function collectImageUrls(item: ShowcaseModalItem): string[] {
+  const urls: string[] = []
+  if (item.image?.trim()) {
+    urls.push(item.image.trim())
   }
   for (const raw of item.images ?? []) {
-    const parsed = toShowcaseImage(raw)
-    if (parsed && !result.some((existing) => existing.src === parsed.src)) {
-      result.push(parsed)
+    const src = extractImageSrc(raw)
+    if (src && !urls.includes(src)) {
+      urls.push(src)
     }
   }
-  return result
+  return urls
 }
 
 function getWorkflowColumnsPerRow(count: number): number {
@@ -119,9 +120,9 @@ function getActionTarget(url?: string): { type: 'route' | 'external' | 'contact'
 
 /**
  * Shared single-frame module detail modal:
- * - Top Left: List Function (numbered open grid)
- * - Top Right: Workflow (circular numbered steps with arrows)
- * - Bottom: Equal-sized bordered screenshots, tilted & overlapping as a clean fanned deck
+ * - Top Left: List of Function
+ * - Top Right: Workflow (connected horizontal track with step descriptions)
+ * - Bottom: Clean equal-sized tilted overlapping screenshots
  */
 export function ModuleShowcaseModal({
   items,
@@ -136,9 +137,16 @@ export function ModuleShowcaseModal({
   )
   const activeItem = activeIndex >= 0 ? items[activeIndex] : null
 
-  const allImages = useMemo(
-    () => (activeItem ? collectAllImages(activeItem) : []),
+  const imageUrls = useMemo(
+    () => (activeItem ? collectImageUrls(activeItem) : []),
     [activeItem]
+  )
+
+  const workflowSteps = activeItem?.workflowSteps ?? []
+  const workflowCols = getWorkflowColumnsPerRow(workflowSteps.length)
+  const workflowRows = useMemo(
+    () => chunkSteps(workflowSteps, workflowCols),
+    [workflowSteps, workflowCols]
   )
 
   useEffect(() => {
@@ -169,27 +177,16 @@ export function ModuleShowcaseModal({
 
   if (typeof document === 'undefined') return null
 
-  const handlePrevModule = () => {
+  const switchModuleByOffset = (offset: number) => {
     if (items.length <= 1 || activeIndex < 0) return
-    onSelectId(items[(activeIndex - 1 + items.length) % items.length].id)
+    onSelectId(items[(activeIndex + offset + items.length) % items.length].id)
   }
 
-  const handleNextModule = () => {
-    if (items.length <= 1 || activeIndex < 0) return
-    onSelectId(items[(activeIndex + 1) % items.length].id)
-  }
-
-  const workflowSteps = activeItem?.workflowSteps ?? []
-  const workflowCols = getWorkflowColumnsPerRow(workflowSteps.length)
-  const workflowRows = useMemo(
-    () => chunkSteps(workflowSteps, workflowCols),
-    [workflowSteps, workflowCols]
-  )
   const features = activeItem?.features ?? []
   const IconComponent = activeItem?.icon
   const action = getActionTarget(activeItem?.url)
-  const showMediaRow = allImages.length > 0 || !hideEmptyGallery
-  const deckOverlapClass = getDeckOverlapClass(allImages.length)
+  const showMediaRow = imageUrls.length > 0 || !hideEmptyGallery
+  const deckOverlapClass = getDeckOverlapClass(imageUrls.length)
 
   return createPortal(
     <AnimatePresence>
@@ -218,24 +215,30 @@ export function ModuleShowcaseModal({
             {/* Brand Top Accent */}
             <div className="h-1 w-full bg-gradient-to-r from-lnt-blue via-lnt-cyan to-lnt-navy shrink-0" />
 
-            {/* Compact Modal Header */}
-            <div className="flex items-center justify-between gap-4 border-b border-slate-200 bg-background px-4 py-2.5 sm:px-6 shrink-0">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <span
-                  id="module-showcase-modal-title"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-lnt-blue/10 px-2.5 py-0.5 text-xs font-semibold text-lnt-blue tabular-nums shrink-0"
-                >
-                  {IconComponent && <IconComponent size={13} />}
-                  <span>
-                    {activeItem.badge ||
-                      (activeItem.number != null
-                        ? `${String(activeItem.number).padStart(2, '0')} • ${activeItem.fullName}`
-                        : activeItem.fullName)}
+            {/* Modal Header */}
+            <div className="flex items-start sm:items-center justify-between gap-4 border-b border-slate-200 bg-background px-4 py-2.5 sm:px-6 shrink-0">
+              <div className="min-w-0 space-y-1">
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <span className="text-xs font-bold text-black truncate hidden md:inline">
+                    {categoryLabel}
                   </span>
-                </span>
-                <span className="text-xs font-medium text-body-muted truncate hidden md:inline">
-                  {categoryLabel}
-                </span>
+                  <span
+                    id="module-showcase-modal-title"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-lnt-blue/10 px-2.5 py-0.5 text-xs font-semibold text-lnt-blue shrink-0"
+                  >
+                    {IconComponent && <IconComponent size={13} />}
+                    <span>
+                      {activeItem.badge ||
+                        (activeItem.number != null ? `• ${activeItem.fullName}` : activeItem.fullName)}
+                    </span>
+                  </span>
+                </div>
+
+                {activeItem.description && (
+                  <p className="text-xs text-body-muted leading-snug max-w-4xl">
+                    {activeItem.description}
+                  </p>
+                )}
               </div>
 
               <div className="flex items-center gap-1.5 shrink-0">
@@ -243,7 +246,7 @@ export function ModuleShowcaseModal({
                   <div className="flex items-center gap-1 rounded-full border border-slate-200 bg-surface p-0.5 mr-1">
                     <button
                       type="button"
-                      onClick={handlePrevModule}
+                      onClick={() => switchModuleByOffset(-1)}
                       className="flex h-6.5 w-6.5 items-center justify-center rounded-full text-body hover:bg-background hover:text-lnt-navy transition-colors cursor-pointer"
                       aria-label="Previous module"
                     >
@@ -254,7 +257,7 @@ export function ModuleShowcaseModal({
                     </span>
                     <button
                       type="button"
-                      onClick={handleNextModule}
+                      onClick={() => switchModuleByOffset(1)}
                       className="flex h-6.5 w-6.5 items-center justify-center rounded-full text-body hover:bg-background hover:text-lnt-navy transition-colors cursor-pointer"
                       aria-label="Next module"
                     >
@@ -274,40 +277,30 @@ export function ModuleShowcaseModal({
               </div>
             </div>
 
-            {/* Single-Frame Body: Top (List Function Left | Workflow Right) + Bottom (Overlapping Tilted Screens) */}
+            {/* Body: Top (List of Function Left | Workflow Right) + Bottom (Tilted Overlapping Images) */}
             <div className="flex-1 overflow-y-auto lg:overflow-hidden px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col justify-between gap-4 min-h-0">
-              {/* TOP ROW: LIST FUNCTION (Left 5 cols) + WORKFLOW (Right 7 cols) */}
+              {/* Top Row */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch shrink-0">
-                {/* LEFT: LIST FUNCTION */}
+                {/* Left: List of Function */}
                 <div className="lg:col-span-5 flex flex-col space-y-2.5">
-                  <div className="flex items-center justify-between border-b border-slate-200/80 pb-1.5">
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-lnt-navy">
-                      <Layers size={13} className="text-lnt-blue" />
-                      <span>List Function</span>
-                    </div>
-                    <span className="text-[11px] font-semibold text-body-muted tabular-nums">
-                      {features.length} functions
-                    </span>
+                  <div className="flex items-center gap-1.5 border-b border-slate-200/80 pb-1.5 text-[11px] font-bold tracking-wider text-lnt-navy">
+                    <Layers size={13} className="text-lnt-blue" />
+                    <span>List of Function</span>
                   </div>
 
                   {features.length > 0 ? (
                     <div
                       className={`grid gap-1.5 ${
-                        features.length > 5
-                          ? 'grid-cols-1 sm:grid-cols-2'
-                          : 'grid-cols-1'
+                        features.length > 5 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'
                       }`}
                     >
                       {features.map((feat, idx) => (
                         <div
                           key={idx}
-                          className="flex items-center gap-2 rounded-lg border border-slate-200/75 bg-surface/65 px-2 py-1.5 hover:border-lnt-blue/35 hover:bg-lnt-blue/[0.03] transition-colors"
+                          className="rounded-lg border border-slate-200/75 bg-surface/65 px-2.5 py-1.5 hover:border-lnt-blue/35 hover:bg-lnt-blue/[0.03] transition-colors"
                         >
-                          <span className="flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-sm bg-lnt-blue/10 text-[10px] font-bold text-lnt-blue tabular-nums">
-                            {String(idx + 1).padStart(2, '0')}
-                          </span>
                           <span className="text-[11px] sm:text-xs font-medium text-title leading-tight">
-                            {feat}
+                            • {feat}
                           </span>
                         </div>
                       ))}
@@ -319,16 +312,11 @@ export function ModuleShowcaseModal({
                   )}
                 </div>
 
-                {/* RIGHT: WORKFLOW */}
+                {/* Right: Workflow */}
                 <div className="lg:col-span-7 flex flex-col space-y-2.5">
-                  <div className="flex items-center justify-between border-b border-slate-200/80 pb-1.5">
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-lnt-navy">
-                      <GitBranch size={13} className="text-lnt-blue" />
-                      <span>{activeItem.workflowTitle || 'Workflow'}</span>
-                    </div>
-                    <span className="text-[11px] font-semibold text-body-muted tabular-nums">
-                      {workflowSteps.length} steps
-                    </span>
+                  <div className="flex items-center gap-1.5 border-b border-slate-200/80 pb-1.5 text-[11px] font-bold tracking-wider text-lnt-navy">
+                    <GitBranch size={13} className="text-lnt-blue" />
+                    <span>{activeItem.workflowTitle || 'Workflow Management'}</span>
                   </div>
 
                   {workflowSteps.length > 0 ? (
@@ -355,22 +343,19 @@ export function ModuleShowcaseModal({
                                 wf.step != null
                                   ? String(wf.step).padStart(2, '0')
                                   : String(globalIdx + 1).padStart(2, '0')
-                              const hasLeftLine = colIdx > 0
-                              const hasRightLine = colIdx < row.length - 1
 
                               return (
                                 <div
                                   key={globalIdx}
                                   className="relative flex flex-col items-center text-center px-1.5"
                                 >
-                                  {/* Continuous horizontal track behind circles */}
-                                  {hasLeftLine && (
+                                  {colIdx > 0 && (
                                     <span
                                       className={`hidden md:block absolute top-4 left-0 right-1/2 h-0.5 ${lineColorClass}`}
                                       aria-hidden="true"
                                     />
                                   )}
-                                  {hasRightLine && (
+                                  {colIdx < row.length - 1 && (
                                     <span
                                       className={`hidden md:block absolute top-4 left-1/2 right-0 h-0.5 ${lineColorClass}`}
                                       aria-hidden="true"
@@ -410,20 +395,13 @@ export function ModuleShowcaseModal({
                 </div>
               </div>
 
-              {/* BOTTOM ROW: EQUAL-SIZED TILTED OVERLAPPING BORDERED SCREENS */}
+              {/* Bottom Row: Clean Equal-Sized Tilted Overlapping Screens */}
               {showMediaRow && (
-                <div className="flex-1 min-h-0 flex flex-col justify-between pt-2 border-t border-slate-200/80">
-                  <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-lnt-navy px-0.5 shrink-0">
-                    <span>System Screens</span>
-                    <span className="font-semibold text-body-muted tabular-nums">
-                      {allImages.length} {allImages.length === 1 ? 'screen' : 'screens'}
-                    </span>
-                  </div>
-
-                  {allImages.length > 0 ? (
+                <div className="flex-1 min-h-0 flex flex-col pt-2 border-t border-slate-200/80">
+                  {imageUrls.length > 0 ? (
                     <div className="flex-1 min-h-0 flex items-center justify-start xl:justify-center overflow-x-auto py-6 px-4 sm:px-6">
                       <div className="flex items-center mx-auto">
-                        {allImages.map((img, idx) => {
+                        {imageUrls.map((src, idx) => {
                           const tiltDeg = CARD_TILTS_DEG[idx % CARD_TILTS_DEG.length]
                           const verticalOffset = idx % 2 === 0 ? '-4px' : '6px'
 
@@ -437,26 +415,16 @@ export function ModuleShowcaseModal({
                                   zIndex: idx + 1,
                                 } as React.CSSProperties
                               }
-                              title={img.title || img.caption || `Screen ${idx + 1}`}
-                              className={`group relative w-[185px] sm:w-[215px] xl:w-[228px] h-[145px] sm:h-[164px] xl:h-[176px] shrink-0 rounded-2xl border-2 border-white bg-background p-1.5 ring-1 ring-slate-200/90 shadow-[0_14px_30px_-10px_rgba(15,23,42,0.22)] transition-all duration-300 ease-out flex flex-col justify-between cursor-default [transform:translateY(var(--card-y))_rotate(var(--card-tilt))] hover:[transform:translateY(-6px)_rotate(0deg)_scale(1.05)] hover:!z-50 hover:ring-lnt-blue/50 hover:shadow-[0_24px_45px_-12px_rgba(15,23,42,0.35)] ${
+                              className={`relative w-[185px] sm:w-[215px] xl:w-[228px] h-[145px] sm:h-[164px] xl:h-[176px] shrink-0 rounded-2xl border-2 border-white bg-background p-1.5 ring-1 ring-slate-200/90 shadow-[0_14px_30px_-10px_rgba(15,23,42,0.22)] transition-all duration-300 ease-out [transform:translateY(var(--card-y))_rotate(var(--card-tilt))] hover:[transform:translateY(-6px)_rotate(0deg)_scale(1.05)] hover:!z-50 hover:ring-lnt-blue/50 hover:shadow-[0_24px_45px_-12px_rgba(15,23,42,0.35)] ${
                                 idx > 0 ? deckOverlapClass : ''
                               }`}
                             >
-                              <div className="flex-1 min-h-0 w-full overflow-hidden rounded-xl bg-surface border border-slate-100 flex items-center justify-center p-1">
+                              <div className="h-full w-full overflow-hidden rounded-xl bg-surface border border-slate-100 flex items-center justify-center p-1">
                                 <img
-                                  src={img.src}
-                                  alt={img.title || `Screen ${idx + 1}`}
+                                  src={src}
+                                  alt={`${activeItem.fullName} preview ${idx + 1}`}
                                   className="max-h-full max-w-full w-auto h-auto object-contain block"
                                 />
-                              </div>
-
-                              <div className="mt-1 flex items-center justify-between gap-1.5 px-1 shrink-0">
-                                <span className="text-[10px] font-bold text-lnt-blue tabular-nums shrink-0">
-                                  {String(idx + 1).padStart(2, '0')}
-                                </span>
-                                <span className="text-[10px] font-semibold text-title truncate">
-                                  {img.title || `Screen ${idx + 1}`}
-                                </span>
                               </div>
                             </div>
                           )
@@ -480,10 +448,10 @@ export function ModuleShowcaseModal({
               )}
             </div>
 
-            {/* Compact Footer Bar */}
+            {/* Footer Bar */}
             <div className="flex items-center justify-between gap-3 border-t border-slate-200 bg-surface px-4 py-2.5 sm:px-6 shrink-0">
               <span className="text-xs text-body-muted hidden sm:inline">
-                Esc để đóng • ← / → chuyển nhanh module
+                Esc for close • ← / → switch fast modules
               </span>
 
               <div className="flex items-center gap-2 ml-auto">
