@@ -4,13 +4,11 @@ import {
   Calculator,
   Scissors,
   CalendarCheck,
-  LayoutGrid,
   Clock,
   Sparkles,
   Boxes,
   Database,
   Warehouse,
-  GitBranch,
   Crosshair,
   Factory,
   ShieldCheck,
@@ -23,9 +21,26 @@ import {
   Landmark,
   BarChart3,
   LayoutList,
+  Target,
+  Timer,
+  Wrench,
+  Handshake,
+  TriangleAlert,
+  Users,
+  ClipboardCheck,
+  CopyCheck,
+  Zap,
+  Eye,
+  TrendingUp,
+  Tablet,
+  Tag,
+  ScanBarcode,
+  Scale,
 } from 'lucide-react'
 import type {
-  ShowcaseImage,
+  ShowcaseBenefitItem,
+  ShowcaseModalItem,
+  ShowcaseTextCard,
   ShowcaseWorkflowStep,
 } from '@/components/common/ModuleShowcaseModal'
 import odermanagement1 from '@/assets/components/industryPage/ListModule/1_OrderManagement/pic1.png'
@@ -35,28 +50,71 @@ import odermanagement4 from '@/assets/components/industryPage/ListModule/1_Order
 import odermanagement5 from '@/assets/components/industryPage/ListModule/1_OrderManagement/pic5.png'
 import odermanagement6 from '@/assets/components/industryPage/ListModule/1_OrderManagement/pic6.png'
 import odermanagement7 from '@/assets/components/industryPage/ListModule/1_OrderManagement/pic7.png'
+import costingOverview from '@/assets/components/industryPage/ListModule/2_Costing/Overview.png'
+import samplingOverview from '@/assets/components/industryPage/ListModule/3_Sampling/Overview.png'
+import ppcOverview from '@/assets/components/industryPage/ListModule/4_PPC/Overview.png'
+import ppc1 from '@/assets/components/industryPage/ListModule/4_PPC/pic1.png'
+import ppc2 from '@/assets/components/industryPage/ListModule/4_PPC/pic2.png'
+import ppc3 from '@/assets/components/industryPage/ListModule/4_PPC/pic3.png'
+import ppc4 from '@/assets/components/industryPage/ListModule/4_PPC/pic4.png'
+import ppc5 from '@/assets/components/industryPage/ListModule/4_PPC/pic5.png'
+import ppc6 from '@/assets/components/industryPage/ListModule/4_PPC/pic6.png'
+import ppc7 from '@/assets/components/industryPage/ListModule/4_PPC/pic7.png'
+import tnaOverview from '@/assets/components/industryPage/ListModule/5_TNA/Overview.png'
+import rm_ManagementPlanningOverview from '@/assets/components/industryPage/ListModule/6_Management_Planning/Overview.png'
+import rm_Management1 from '@/assets/components/industryPage/ListModule/6_Management_Planning/pic1.png'
+import RM_recurementOverview from '@/assets/components/industryPage/ListModule/7_RM_Recurement/Overview.png'
+import rm_recurement1 from '@/assets/components/industryPage/ListModule/7_RM_Recurement/pic1.png'
+import rm_recurement2 from '@/assets/components/industryPage/ListModule/7_RM_Recurement/pic2.png'
+import rm_recurement3 from '@/assets/components/industryPage/ListModule/7_RM_Recurement/pic3.png'
+import rm_recurement4 from '@/assets/components/industryPage/ListModule/7_RM_Recurement/pic4.png'
+import rm_recurement5 from '@/assets/components/industryPage/ListModule/7_RM_Recurement/pic5.png'
+import rm_inventoryOverview from '@/assets/components/industryPage/ListModule/8_RM_Inventory/Overview.png'
+import rm_inventory1 from '@/assets/components/industryPage/ListModule/8_RM_Inventory/pic1.png'
+import rm_inventory2 from '@/assets/components/industryPage/ListModule/8_RM_Inventory/pic2.png'
+import rm_inventory3 from '@/assets/components/industryPage/ListModule/8_RM_Inventory/pic3.png'
+import rm_inventory4 from '@/assets/components/industryPage/ListModule/8_RM_Inventory/pic4.png'
+import rm_inventory5 from '@/assets/components/industryPage/ListModule/8_RM_Inventory/pic5.png'
+import rm_inventory6 from '@/assets/components/industryPage/ListModule/8_RM_Inventory/pic6.png'
 
-export type { ShowcaseImage, ShowcaseWorkflowStep }
+import mo_managementOverview from '@/assets/components/industryPage/ListModule/9_MO_Management/Overview.png'
+import mo_management1 from '@/assets/components/industryPage/ListModule/9_MO_Management/pic1.png'
+import mo_management2 from '@/assets/components/industryPage/ListModule/9_MO_Management/pic2.png'
+import mo_management3 from '@/assets/components/industryPage/ListModule/9_MO_Management/pic3.png'
+import mo_management4 from '@/assets/components/industryPage/ListModule/9_MO_Management/pic4.png'
+import mo_management5 from '@/assets/components/industryPage/ListModule/9_MO_Management/pic5.png'
+import mo_management6 from '@/assets/components/industryPage/ListModule/9_MO_Management/pic6.png'
+import mo_management7 from '@/assets/components/industryPage/ListModule/9_MO_Management/pic7.png'
 
-export interface ApparelModuleDetail {
+import mo_mrpOverview from '@/assets/components/industryPage/ListModule/10_MRP/Overview.png'
+
+import cutPlanOverview from '@/assets/components/industryPage/ListModule/11_CutPlan/Overview.png'
+import cutPlan1 from '@/assets/components/industryPage/ListModule/11_CutPlan/pic1.png'
+import cutPlan2 from '@/assets/components/industryPage/ListModule/11_CutPlan/pic2.png'
+import cutPlan3 from '@/assets/components/industryPage/ListModule/11_CutPlan/pic3.png'
+import cutPlan4 from '@/assets/components/industryPage/ListModule/11_CutPlan/pic4.png'
+import cutPlan5 from '@/assets/components/industryPage/ListModule/11_CutPlan/pic5.png'
+import cutPlan6 from '@/assets/components/industryPage/ListModule/11_CutPlan/pic6.png'
+import cutPlan7 from '@/assets/components/industryPage/ListModule/11_CutPlan/pic7.png'
+import cutPlan8 from '@/assets/components/industryPage/ListModule/11_CutPlan/pic8.png'
+
+import cuttingOverview from '@/assets/components/industryPage/ListModule/12_CUTTING/Overview.png'
+import sewingOverview from '@/assets/components/industryPage/ListModule/13_SEWING/Overview.png'
+import washingOverview from '@/assets/components/industryPage/ListModule/14_WASHING/Overview.png'
+import finishingOverview from '@/assets/components/industryPage/ListModule/15_FINISHING/Overview.png'
+export type {
+  ShowcaseBenefitItem,
+  ShowcaseTextCard,
+  ShowcaseWorkflowStep,
+}
+
+export interface ApparelModuleDetail extends ShowcaseModalItem {
   id: string
   number: number
   lines: string[]
   fullName: string
   url: string
   icon: React.ComponentType<{ size?: number; className?: string }>
-
-  // =========================================================================
-  // DỮ LIỆU NỘI DUNG, GALLERY (1-8 ẢNH) & WORKFLOW (3-10 BƯỚC) CÓ THỂ MỞ RỘNG:
-  // =========================================================================
-  title?: string
-  description?: string
-  image?: string
-  images?: Array<string | ShowcaseImage>
-  features?: string[]
-  workflowTitle?: string
-  workflowSteps?: ShowcaseWorkflowStep[]
-  ctaLabel?: string
 }
 
 export const apparelModulesData: ApparelModuleDetail[] = [
@@ -67,46 +125,8 @@ export const apparelModulesData: ApparelModuleDetail[] = [
     fullName: 'Order Management',
     url: '#order-management',
     icon: Briefcase,
-    title: 'Garment Order Management System',
     description:
       'A comprehensive order management solution designed to manage the entire order lifecycle. It provides real-time order visibility and effective monitoring to ensure on-time delivery.',
-    images: [
-      {
-        src: odermanagement1,
-        title: 'Order Analysis Reports & Dashboard',
-        caption: 'Centralized order performance & KPI overview',
-      },
-      {
-        src: odermanagement2,
-        title: 'Order Revenue Forecast Analysis',
-        caption: 'Projected vs confirmed order revenue analytics',
-      },
-      {
-        src: odermanagement3,
-        title: 'Material & Production Master Planning',
-        caption: 'Synchronized style item & capacity demand planning',
-      },
-      {
-        src: odermanagement4,
-        title: 'Order Status Monitoring & Control',
-        caption: 'End-to-end milestone and delivery tracking',
-      },
-      {
-        src: odermanagement5,
-        title: 'Order Execution Management',
-        caption: 'Live shop-floor order allocation & line throughput',
-      },
-      {
-        src: odermanagement6,
-        title: 'Order Notification & Alerts',
-        caption: 'Automated variance warnings & escalation logs',
-      },
-      {
-        src: odermanagement7,
-        title: 'Order Work Notes & Document Management',
-        caption: 'Mobile & cross-department order notes & approvals',
-      },
-    ],
     features: [
       'Block/Projection Order Management',
       'Forecast Order Management',
@@ -165,21 +185,43 @@ export const apparelModulesData: ApparelModuleDetail[] = [
         description: 'Monitor order progress and fulfillment performance',
       },
     ],
+    images: [
+      odermanagement1,
+      odermanagement2,
+      odermanagement3,
+      odermanagement4,
+      odermanagement5,
+      odermanagement6,
+      odermanagement7,
+    ],
   },
   {
     id: 'costing',
     number: 2,
     lines: ['COSTING'],
-    fullName: 'Product Lifecycle Costing',
+    fullName: 'Order Costing & Proactive Budgeting',
     url: '#costing',
     icon: Calculator,
-    title: 'Pre & Post Production Garment Costing',
-    description: 'Dynamic Bill of Materials (BOM) roll-up, CM (Cut & Make) analysis, fabric yield calculations, and real-time margin variance comparisons.',
+    description:
+      'This helps businesses plan and control order costs, keep sourcing activities within budget, protect profit margins, and improve financial visibility and operational efficiency throughout the sourcing process.',
     features: [
-      'Comprehensive Fabric & Trim Costing',
-      'Dynamic CM & Overhead Calculation',
-      'Pre-Costing vs Actual Cost Variance',
-      'Currency & Export Duty Modeling',
+      'Order Target Costing',
+      'Order Budget Planning',
+      'Pre-Production Cost Sheet Management',
+      'Budget vs. Purchase Order Validation',
+      'Actual Cost Sheet Management',
+      'Actual vs. Budget Variance Analysis',
+    ],
+    workflowImage: costingOverview,
+    keyBenefits: [
+      { icon: Target, title: 'Accurate Budget Forecasting' },
+      { icon: Timer, title: 'Real-Time Budget Monitoring' },
+      { icon: Wrench, title: 'Dynamic Adjustments' },
+      { icon: Handshake, title: 'Improved Supplier Negotiations' },
+      { icon: TriangleAlert, title: 'Risk Mitigation' },
+      { icon: Users, title: 'Supports Strategic Decision-Making' },
+      { icon: ClipboardCheck, title: 'Transparency and Accountability' },
+      { icon: Calculator, title: 'Streamlined Automation of budgeting tasks' },
     ],
   },
   {
@@ -189,13 +231,30 @@ export const apparelModulesData: ApparelModuleDetail[] = [
     fullName: 'Style Sampling Management (SSM)',
     url: '#sampling',
     icon: Crosshair,
-    title: 'Style Sampling & Approval Tracking (SSM)',
-    description: 'Track proto samples, fit approvals, size sets, and pre-production approval samples with direct buyer feedback and photo logs.',
+    description:
+      'A digital sampling management system that simplifies collaboration, reduces delays, and provides better visibility and control throughout the sampling process.',
     features: [
-      'Sample Request & Technician Assignment',
-      'Fit, Proto & Size-Set Approval Workflow',
-      'Pattern & Tech-Pack Revision Logs',
-      'Sample Room Capacity & Lead Time',
+      'Product/ Style Details Management',
+      'Style Sample Types Management',
+      'Sampling Work Order Management',
+      'Sampling Material Management (Optional)',
+      'Sampling Status Monitoring & Control',
+      'Sampling Follow-up Notifications & Reminders',
+      'Sampling Analysis Reports & Dashboard',
+      'Customer Feedback Management',
+      'Sampling Statistics, MI Reporting & Analysis',
+    ],
+    workflowTitle: 'Overview',
+    workflowImage: samplingOverview,
+    keyBenefits: [
+      { icon: Database, title: 'Improve sampling data accuracy and accessibility.' },
+      { icon: CopyCheck, title: 'Eliminate duplicate data entry and handling.' },
+      { icon: Zap, title: 'Identify and resolve sampling process issues quickly.' },
+      { icon: Eye, title: 'Gain real-time visibility and full sample traceability.' },
+      { icon: Users, title: 'Enhance team productivity and accountability.' },
+      { icon: ShieldCheck, title: 'Maintain better control over the sampling process.' },
+      { icon: Timer, title: 'Minimize process delays and failures.' },
+      { icon: TrendingUp, title: 'Maximize resource utilization and sampling performance' },
     ],
   },
   {
@@ -205,109 +264,216 @@ export const apparelModulesData: ApparelModuleDetail[] = [
     fullName: 'Production Planning & Control (PPC)',
     url: '#ppc',
     icon: CalendarCheck,
-    title: 'Production Scheduling & Control (PPC)',
-    description: 'The production scheduling tool automatically calculates the Manufacturing Order (MO) target lead time based on available hours and sequencing rules. Offers forward and backward scheduling with graphical load boards.',
+    description:
+      'A digital sampling management system that simplifies collaboration, reduces delays, and provides better visibility and control throughout the sampling process.',
     features: [
-      'Auto Create the Order Schedule',
-      'Real-time Status Monitoring Console',
-      'Optimized Resource & Machine Utilization',
-      'Variance Analysis & Automated Alerts',
+      'Production Capacity & Fulfillment Analytics',
+      'High-Level Capacity Planning Board',
+      'Production Workflow Scheduling',
+      'Sewing Team-Level Detailed Planning & Planning Board',
+      'Production Workflow Status Monitoring & Control Console',
+      'Production Workflow Performance Analytics & Reporting',
     ],
+    workflowTitle: 'Overview',
+    workflowImage: ppcOverview,
+    images: [ppc1, ppc2, ppc3, ppc4, ppc5, ppc6, ppc7],
   },
-  {
-    id: 'planning-board',
-    number: 5,
-    lines: ['PLANNING', 'BOARD'],
-    fullName: 'Sewing Team Details Planning Board',
-    url: '#planning-board',
-    icon: LayoutGrid,
-    title: 'Sewing Line Balancing & Detail Planning Board',
-    description: 'Interactive visual Gantt chart for hourly sewing line loading, SAM/SMV allocations, operator skill grading, and target output balancing.',
-    features: [
-      'Visual Line-Loading Gantt Chart',
-      'SMV & Operator Skill Grade Matrix',
-      'Hourly Pitch & Bottle-Neck Heatmap',
-      'Real-time Line Balancing Adjustments',
-    ],
-  },
+  // {
+  //   id: 'planning-board',
+  //   number: 5,
+  //   lines: ['PLANNING', 'BOARD'],
+  //   fullName: 'Sewing Team Details Planning Board',
+  //   url: '#planning-board',
+  //   icon: LayoutGrid,
+  //   description: 'Interactive visual Gantt chart for hourly sewing line loading, SAM/SMV allocations, operator skill grading, and target output balancing.',
+  //   features: [
+  //     'Visual Line-Loading Gantt Chart',
+  //     'SMV & Operator Skill Grade Matrix',
+  //     'Hourly Pitch & Bottle-Neck Heatmap',
+  //     'Real-time Line Balancing Adjustments',
+  //   ],
+  // },
   {
     id: 'tna',
     number: 6,
     lines: ['TNA'],
-    fullName: 'Time and Action (T&A)',
+    fullName: 'Time and Action Calendar (TNA)',
     url: '#tna',
     icon: Clock,
-    title: 'Time & Action Calendar (T&A)',
-    description: 'Automated critical path milestones from PO receipt to ship date, with proactive alert triggers for potential production delays.',
+    description:
+      'A centralized platform designed to schedule, manage, monitor, and control key order activities and milestones against predefined timelines and delivery commitments. It provides clear visibility of progress and helps ensure all activities are completed on time.',
     features: [
-      'Automated Critical Path Milestone Generator',
-      'Color-Coded Status & Escalation Triggers',
-      'Departmental Task Assignment & Deadlines',
-      'Cross-department Planned vs Actual Audit',
+      'TNA Event Generation Based on Customer Order',
+      'TNA Event Management & Scheduling',
+      'TNA Event Activity Monitoring & Control',
+      'TNA Event Follow-Up Notification & Reminders',
+      'TNA Exception Handling & Alerts',
+      'TNA Event Status Analysis & Reporting',
+    ],
+    workflowTitle: 'Overview',
+    workflowImage: tnaOverview,
+    textCards: [
+      {
+        title: 'Customer Order Details',
+        description: 'Customer, style, quantity, delivery date',
+      },
+      {
+        title: 'Event Generation',
+        description: 'Generate order-specific events and milestones',
+      },
+      {
+        title: 'Event Management & Scheduling',
+        description: 'Assign responsibilities and target dates',
+      },
+      {
+        title: 'Activity Monitoring & Control',
+        description: 'Track progress and schedule adherence',
+      },
+      {
+        title: 'Follow-up Notifications & Reminders',
+        description: 'Notify users of upcoming and pending activities',
+      },
+      {
+        title: 'Exception Handling & Alerts',
+        description: 'Identify delays, risks, and required escalation',
+      },
+      {
+        title: 'Status Analysis & Reporting',
+        description: 'Evaluate TNA performance and management KPIs',
+      },
     ],
   },
   {
-    id: 'ai-bom',
+    id: 'rm-management-planning',
     number: 7,
-    lines: ['AI BOM'],
-    fullName: 'AI Bill of Materials',
-    url: '#ai-bom',
+    lines: ['RM Management', ' & Planning'],
+    fullName: 'Raw Material (RM) Management & Planning',
+    url: '#rm-management-planning',
     icon: Sparkles,
-    title: 'Intelligent Bill of Materials (AI BOM)',
-    description: 'Predictive consumption modeling, automated marker shrinkage compensation, and automated thread/trim formula generation.',
+    description:
+      'A centralized module for managing raw material master data, standardized BOM structures and material requirements. It automates material consumption calculations and purchasing requirement planning based on order details, Split SKU parameters, ensuring data accuracy and efficient coordination across procurement, inventory, and manufacturing operations.',
     features: [
-      'Smart Fabric Consumption Prediction',
-      'Automated Trim & Thread Calculations',
-      'Auto-Parsing Tech-Pack Specifications',
-      'Material Waste Reduction Algorithms',
+      'RM Material Item Master Management',
+      'Bill of Materials (BOM) Management',
+      'Material Requirement & Purchase Planning',
+    ],
+    functionImage: rm_Management1,
+    workflowTitle: 'Overview',
+    workflowImage: rm_ManagementPlanningOverview,
+    keyBenefits: [
+      {
+        icon: Database,
+        title:
+          'Systematic organization, classification, and centralized management of raw material master data.',
+      },
+      {
+        icon: LayoutList,
+        title: 'Standardized BOM structures, material specifications, and item attributes.',
+      },
+      {
+        icon: Calculator,
+        title:
+          'Accurate material consumption estimation and purchasing requirement calculations.',
+      },
+      {
+        icon: Handshake,
+        title:
+          'Improved coordination across material planning, inventory, procurement, and production operations.',
+      },
+      {
+        icon: PackageCheck,
+        title:
+          'Enhanced material availability, optimized inventory levels, and improved procurement efficiency.',
+      },
     ],
   },
   {
-    id: 'material-management',
+    id: 'procure-management',
     number: 8,
-    lines: ['MATERIAL', 'MANAGEMENT'],
-    fullName: 'Material Management',
-    url: '#material-management',
+    lines: ['RM', 'PROCUREMENT'],
+    fullName: 'Raw Material (RM) Procurement Management',
+    url: '#procure-management',
     icon: Boxes,
-    title: 'Raw Material Sourcing & Allocation',
-    description: 'Track yarn, greige fabric, finished rolls, trims, and packaging materials with automated purchase indent generation and reservations.',
+    description:
+      'A comprehensive module for managing the end-to-end raw material procurement process. It provides real-time procurement monitoring and reporting, ensuring transparent purchasing decisions, cost control, timely material acquisition, and seamless coordination with material planning and inventory management.',
     features: [
-      'Automated Purchase Indent Creation',
-      'Fabric Lot & Shade Band Segregation',
-      'Order-wise Raw Material Reservation',
-      'Supplier Delivery Lead-Time Scoring',
+      'Vendor Management',
+      'RM Quotation Management',
+      'Vendor & Purchase Price Mapping',
+      'Material Purchase Order (MPO) Generation',
+      'MPO Approval & Digital Authorization',
+      'MPO Amendment & Revision Management',
+      'Procurement Status Monitoring, Reporting & Analysis',
+    ],
+    workflowTitle: 'Overview',
+    workflowImage: RM_recurementOverview,
+    images: [
+      rm_recurement1,
+      rm_recurement2,
+      rm_recurement3,
+      rm_recurement4,
+      rm_recurement5,
     ],
   },
   {
     id: 'rm-inventory',
     number: 9,
     lines: ['RM', 'INVENTORY'],
-    fullName: 'Inventory Management System (IMS)',
+    fullName: 'Raw Material Inventory Management (RMIM)',
     url: '#rm-inventory',
     icon: Database,
-    title: 'Raw Material Inventory & Lot Tracking',
-    description: 'Real-time stock ledger, roll-by-roll barcode tracking, 4-point fabric inspection grading, and aging stock alerts.',
+    description:
+      'A comprehensive raw material inventory management solution that provides real-time inventory visibility, enhances inventory accuracy, reduces material handling time, minimizes stock discrepancies, and optimizes warehouse space utilization.',
     features: [
-      'Barcode Roll Inventory & Shade Binning',
-      '4-Point Fabric Inspection System',
-      'Shrinkage & Width Batch Recording',
-      'Dead-Stock & Excess Material Alerts',
+      'Inbound RM Shipment & Receiving Management',
+      'RM Inventory Management & Control',
+      'Payment Verification & Financial Integration',
+      'Real-Time Stock Monitoring & Traceability',
+      'RM Lot/Batch Traceability Management',
+      'Digital Quality Inspection & Item Status Management',
+      'Inventory Bin Location & Storage Management',
+      'Smart PDA-Based Inventory Operations Management',
+      'Inventory Analytics, Reporting & Dashboards',
+    ],
+    workflowTitle: 'Workflow',
+    workflowImage: rm_inventoryOverview,
+    images: [
+      rm_inventory1,
+      rm_inventory2,
+      rm_inventory3,
+      rm_inventory4,
+      rm_inventory5,
+      rm_inventory6,
     ],
   },
   {
-    id: 'warehouse',
+    id: 'mo-management',
     number: 10,
-    lines: ['RM', 'WAREHOUSE'],
-    fullName: 'Warehouse Management System (WMS)',
-    url: '#warehouse',
+    lines: ['MO', 'MANAGEMENT'],
+    fullName: 'Manufacturing Order (MO) Management',
+    url: '#mo-management',
     icon: Warehouse,
-    title: 'Raw Material Warehouse Management (WMS)',
-    description: 'Automated warehouse layout mapping, smart put-away routing, picking lists for cutting rooms, and real-time reconciliation.',
+    description:
+      'Enables flexible MO generation for partial, full, or combined sets of confirmed Sales Order PO/SKU details based on production execution requirements and rules. Automatically generates the corresponding MRP linked to each MO. Provides a comprehensive, process-wise production tracking and monitoring console to support production target achievement.',
     features: [
-      'Smart Put-Away & Bin Allocation',
-      'FIFO Fabric Roll Picking for Cutting',
-      'Handheld Terminal (HHT) Integration',
-      'Cycle Count & Physical Stock Audits',
+      'MO Generation',
+      'MO Production Assignment & Allocation',
+      'MO Detail Integration with MRP Generation',
+      'Production Plan vs. MO Allocation & Execution',
+      'Order-to-MO Status Monitoring Console',
+      'MO Production Status Tracking',
+      'MO Control & Management',
+    ],
+    workflowTitle: 'Workflow',
+    workflowImage: mo_managementOverview,
+    images: [
+      mo_management1,
+      mo_management2,
+      mo_management3,
+      mo_management4,
+      mo_management5,
+      mo_management6,
+      mo_management7,
     ],
   },
   {
@@ -317,94 +483,242 @@ export const apparelModulesData: ApparelModuleDetail[] = [
     fullName: 'Material Requirements Planning (MRP)',
     url: '#mrp',
     icon: LayoutList,
-    title: 'Material Requirements Planning (MRP)',
-    description: 'Calculate net raw material requirements by exploding multi-level BOMs against existing free stock and open purchase orders.',
+    description:
+      'The MRP Generation Process is a critical component of manufacturing planning, enabling businesses to accurately calculate material requirements, optimize inventory levels, identify material shortages, and ensure timely material availability to meet production targets efficiently.',
     features: [
-      'Multi-Level BOM Explosion Analysis',
-      'Net Demand vs Free Stock Calculation',
-      'Procurement Lead-Time Optimization',
-      'Shortage Warnings & Expedite Requests',
+      'MRP Generation & Requirement Calculation',
+      'Material Allocation & Production Readiness',
+      'MRP Execution & Production Release Management',
+      'MRP Status Monitoring ',
+      'MRP Requirements Vs. Actual Material Issuing Control',
+    ],
+    workflowTitle: 'Overview',
+    workflowImage: mo_mrpOverview,
+    keyBenefits: [
+      {
+        icon: Eye,
+        title: 'Real-Time Material Allocation Monitoring',
+        description:
+          'Automatically updates material allocation status to ensure sufficient raw materials are allocated before manufacturing begins.',
+      },
+      {
+        icon: ShieldCheck,
+        title: 'Material Issuance Control',
+        description:
+          'Prevents users from issuing raw materials in quantities exceeding the allocated amounts, ensuring accurate inventory control.',
+      },
+      {
+        icon: TriangleAlert,
+        title: 'Production Delay Prevention',
+        description:
+          'Identifies potential material shortages in advance to minimize production interruptions and downtime caused by material unavailability.',
+      },
+      {
+        icon: Zap,
+        title: 'Flexibility & Responsiveness',
+        description:
+          'Supports quick adjustments to material allocations based on changes in production requirements, order priorities, and manufacturing schedules.',
+      },
     ],
   },
   {
     id: 'cut-plan',
     number: 12,
     lines: ['CUT PLAN'],
-    fullName: 'Cut Plan',
+    fullName: 'Cut Plan Management',
     url: '#cut-plan',
     icon: Scissors,
-    title: 'Fabric Cut Order Planning & Marker Optimization',
-    description: 'Optimized cut order generation, fabric roll grouping by shade and shrinkage, ply height calculation, and end-bit reduction.',
+    description: [
+      'A comprehensive cut planning solution designed to streamline and optimise the cutting preparation process. The system automatically generates cut marker groups based on style component-wise fabric details and creates corresponding cut orders by allocating Order, PO, and SKU details to each marker group.',
+      'It intelligently allocates fabric rolls according to marker-specific requirements by validating fabric width and shrinkage criteria. The system also automatically generates fabric fulfilment analysis based on approved fabric details and creates pre-cut sheets according to the planned laying plies, ensuring accurate fabric allocation and efficient cutting execution.',
+    ],
     features: [
-      'Marker Ratio & Roll Optimization',
-      'End-Loss & Fabric Waste Minimization',
-      'Automated Bundle Ticket Generation',
-      'Shade-Wise Plies & Lay Control',
+      'Cut Marker Grouping & Cut Order Generation.',
+      'Fabric Roll Allocation & Fulfilment Analysis',
+      'Marker Plan Creation',
+      'Fabric Requestion Note (FRN) Generation ',
+      'Cut Lay Planning & Pre-Cut Sheet Generation ',
+      'RM WH to CUT WH Fabric Roll Transfer Management',
+    ],
+    workflowTitle: 'Overview',
+    workflowImage: cutPlanOverview,
+    images: [
+      cutPlan1,
+      cutPlan2,
+      cutPlan3,
+      cutPlan4,
+      cutPlan5,
+      cutPlan6,
+      cutPlan7,
+      cutPlan8,
     ],
   },
   {
-    id: 'mes',
+    id: 'cutting',
     number: 13,
-    lines: ['MES'],
-    fullName: 'Manufacturing Execution System (MES)',
-    url: '#mes',
-    icon: Factory,
-    title: 'Shop-Floor Manufacturing Execution (MES)',
-    description: 'Real-time tablet-based sewing line tracking, RFID bundle scans, individual operator efficiency calculation, and hourly output dashboards.',
+    lines: ['CUTTING'],
+    fullName: 'Cutting Production Execution & Control',
+    url: '#cutting',
+    icon: Scissors,
+    description: [
+      'A comprehensive cutting production management module designed to streamline and control cutting floor operations,. The system captures actual fabric laying details, automates fabric issuance and management, and provides effective control over cutting production activities and bundle movements.',
+      'It also enables sub-process production tracking, digital cut panel quality inspection, and real-time production status monitoring. Upon completion, the system facilitates sewing bundle generation and cut panel issuance to the sewing process, ensuring end-to-end traceability, accurate production control, and smooth workflow integration between cutting and sewing operations.',
+    ],
     features: [
-      'RFID / Barcode Bundle Tracking',
-      'Real-Time Line Output & WIP Monitoring',
-      'Individual Operator Efficiency & Incentive',
-      'Sewing Machine Downtime Tracking',
+      'Actual Production Laying Details Capture',
+      'Automated Fabric Issuance & Remnant Management',
+      'Cutting Production Control & Cut Bundle Management',
+      'Cutting Sub Process Production Tracking ',
+      'Cut Panel Quality Inspection & Control ',
+      'Cutting Production Status Monitoring & Tracking ',
+      'Sewing Bundle Generation & Cut Panel Issuance',
+    ],
+    workflowTitle: 'Workflow',
+    workflowImage: cuttingOverview,
+    keyBenefits: [
+      {
+        icon: CalendarCheck,
+        title: 'Cut Table Scheduling & Achievement Monitoring',
+      },
+      {
+        icon: Tablet,
+        title: 'Digital Fabric Laying Status Capture in real time',
+        description: 'Using tablet-based applications.',
+      },
+      {
+        icon: Boxes,
+        title: 'Automated Fabric Issuance & Remnant Management',
+      },
+      {
+        icon: TriangleAlert,
+        title: 'Fabric Roll Variance Alerts',
+        description: 'In fabric roll consumption.',
+      },
+      {
+        icon: FileText,
+        title: 'Automatically generate cut numbering sheets',
+        description: 'To provide guidelines.',
+      },
+      {
+        icon: ScanBarcode,
+        title: 'Generate cut bundle tickets',
+        description:
+          'According to business requirements to identify and track cutting WIP.',
+      },
+      {
+        icon: Tag,
+        title: 'Generate separate bundle tags for each allocated production sub-process',
+        description:
+          'Based on the designated order route to manage process-level transactions.',
+      },
+      {
+        icon: LayoutList,
+        title: 'Cut Component Status Management',
+        description:
+          'According to the color, size, shade, shrinkage, and other relevant attributes.',
+      },
+      {
+        icon: Scale,
+        title: 'Style Component-Wise Cut Quantity Reconciliation',
+        description: 'Against style component details.',
+      },
+      {
+        icon: ClipboardCheck,
+        title:
+          'Digital Cut Panel Inspection Data Capture with Fabric Roll Identity Traceability & Defect Analysis Generation',
+      },
+      {
+        icon: Eye,
+        title:
+          'Provide real-time visibility into in-progress and completed cut component inventory status',
+      },
+      {
+        icon: Database,
+        title: 'Maintain end-to-end traceability',
+        description:
+          'From fabric roll issuance and laying through cutting, panel inspection, remnant generation, and final component issuance.',
+      },
+      {
+        icon: ShieldCheck,
+        title:
+          'Maintain accurate bundle-level and sub-process-level inventory tracking',
+        description:
+          'To prevent missing panels, incomplete bundles, and inventory discrepancies.',
+      },
+      {
+        icon: BarChart3,
+        title:
+          'Provide transparent monitoring and analysis of actual fabric utilization',
+        description:
+          'Including cut components, panel replacements, fabric wastage, and fabric roll variances.',
+      },
+      {
+        icon: TrendingUp,
+        title: 'Planned vs. Actual Material Consumption Analysis',
+      },
+      {
+        icon: Sparkles,
+        title:
+          'Automatically calculate actual fabric consumption (YY) and leverage machine learning',
+        description:
+          'To forecast future fabric requirements and improve material consumption accuracy.',
+      },
     ],
   },
   {
-    id: 'quality',
+    id: 'sewing',
     number: 14,
-    lines: ['QUALITY'],
-    fullName: 'Quality Management System',
-    url: '#quality',
+    lines: ['SEWING'],
+    fullName: 'Sewing Production Execution & Control',
+    url: '#sewing',
     icon: ShieldCheck,
-    title: 'Quality Management & Inline Inspection (QMS)',
-    description: 'Traffic light inline QC checkpoints, end-of-line tablet inspections, defect heatmap visualization, and AQL final audits.',
-    features: [
-      'Digital 7-0 Inspection & Traffic Light QC',
-      'Garment Defect Heatmap by Operation',
-      'Root Cause Analysis (RCA) Reports',
-      'Final AQL Standard Audit Validation',
+    description: [
+      'A comprehensive sewing production management module designed to streamline and control sewing floor operations, from bundle receipt and team allocation to operation-wise production tracking and completed output management. The system enables real-time monitoring of sewing team performance, work-in-progress (WIP), and production output, while supporting inline/ Endline inspections and sewing quality management to ensure production accuracy and quality compliance.',
+      'It also provides WIP reconciliation, bundle traceability, operator performance and productivity analysis, and real-time shop-floor status monitoring. Upon completion, the system generates batch tags for completed sewing WIP and facilitates seamless transfer to the next production process, ensuring end-to-end production visibility, effective operational control, and on-time production achievement.',
     ],
+    features: [
+      'Sewing Process Bundle Receipt Acknowledgement',
+      'Sewing Team Input & Allocation Tracking',
+      'Sewing Operation-Wise Production Tracking',
+      'Sewing Team In-Progress WIP Monitoring & Inspection',
+      'Sewing Completed Production Output Capture',
+      'Sewing Production Quality Inspection & Management',
+      'Sewing WIP Reconciliation & Bundle Traceability',
+      'Operator Performance & Productivity Analysis',
+      'Completed Sewing WIP Batch Tag Generation & Transfer',
+      'Real-Time Sewing Shop-Floor Status Monitoring & Analytics',
+    ],
+    workflowTitle: 'Workflow',
+    workflowImage: sewingOverview,
+
   },
   {
-    id: 'washing-laundry',
+    id: 'washing',
     number: 15,
-    lines: ['WASHING /', 'LAUNDRY'],
-    fullName: 'Washing & Industrial Laundry',
-    url: '#washing-laundry',
+    lines: ['WASHING'],
+    fullName: 'Garment Washing Production Tracking & Monitoring',
+    url: '#washing',
     icon: Droplets,
-    title: 'Industrial Garment Washing & Finishing Management',
-    description: 'Batch-wise washing formula control, chemical dosage logs, dry-process tracking (whiskering, scraping), and shrinkage re-checks.',
-    features: [
-      'Wash Recipe & Chemical Formulation Logs',
-      'Batch-Wise Wash Loading & Drying Cycles',
-      'Dry Processing & Special Effects Control',
-      'Post-Wash Shade & Dimension Approvals',
+    description: [
+      'A comprehensive garment washing WIP management solution designed to track and monitor garment movements throughout the washing process. The system facilitates batch tag generation and tracking, ensuring accurate garment identification, process traceability, and effective WIP control.',
+      'It manages garment dispatch to washing operations and the receipt of wash-completed garments, supports digital quality inspections and garment status updates, and facilitates the transfer of quality-accepted garments to the finishing process.',
+      'This ensures end-to-end garment traceability, quality compliance, real-time WIP visibility, and seamless workflow coordination between production processes.',
     ],
+    images: [washingOverview],
   },
   {
     id: 'finishing',
     number: 16,
     lines: ['FINISHING'],
-    fullName: 'Garment Finishing',
+    fullName: 'Garment Washing Production Tracking & Monitoring',
     url: '#finishing',
     icon: Shirt,
-    title: 'Garment Finishing & Pressing Operations',
-    description: 'Track thread trimming, ironing/pressing stations, metal detection audits, hand tags, and final garment folding inspection.',
-    features: [
-      'Ironing & Pressing Station Allocation',
-      'Needle & Metal Detection Audit Log',
-      'Folding, Tagging & Polybag Verification',
-      'Finishing Line Hourly Throughput',
+    description: [
+      'The Finishing Process is designed to manage and monitor garment finishing operations before packing, including thread trimming, accessory attachment (if required), pressing/ironing, stain removal, garment appearance checks according to the allocated style production routing , and quality inspection.',
+      'The system also manages the transfer of completed, quality-approved garments to the Packing & Finished Goods Warehouse, ensuring end-to-end production traceability, quality compliance, and efficient finishing and packing operations.',
     ],
+    images: [finishingOverview],
+
   },
   {
     id: 'fg-iwms',
@@ -413,8 +727,8 @@ export const apparelModulesData: ApparelModuleDetail[] = [
     fullName: 'Finished Goods Inventory & WMS',
     url: '#fg-iwms',
     icon: PackageCheck,
-    title: 'Finished Goods Inventory & Warehouse (FG-IWMS)',
-    description: 'Carton barcode generation, multi-tier warehouse pallet allocation, carton-level packing list audit, and real-time inventory ledger.',
+    description:
+      'Carton barcode generation, multi-tier warehouse pallet allocation, carton-level packing list audit, and real-time inventory ledger.',
     features: [
       'Carton Barcode & Pallet Bin Location',
       'Buyer Pre-Packing Matrix Validation',
@@ -429,8 +743,8 @@ export const apparelModulesData: ApparelModuleDetail[] = [
     fullName: 'Pick to Pack Management',
     url: '#pick-to-pack',
     icon: Package,
-    title: 'Pick to Pack & Scan Verification',
-    description: 'Ensure 100% carton accuracy with barcode scan-pack verification, solid and ratio packing rules, and automatic packing slip printing.',
+    description:
+      'Ensure 100% carton accuracy with barcode scan-pack verification, solid and ratio packing rules, and automatic packing slip printing.',
     features: [
       'Solid / Assorted Ratio Pack Checking',
       'Scan-to-Carton Weight & Quantity Audit',
@@ -445,8 +759,8 @@ export const apparelModulesData: ApparelModuleDetail[] = [
     fullName: 'Sales & Distribution Management',
     url: '#sales-distribution',
     icon: Globe,
-    title: 'Sales & Global Distribution Channels',
-    description: 'Manage international buyer dispatch schedules, logistics agent coordination, commercial delivery notes, and retail distributor fulfillment.',
+    description:
+      'Manage international buyer dispatch schedules, logistics agent coordination, commercial delivery notes, and retail distributor fulfillment.',
     features: [
       'Buyer Distribution & Multi-Drop Dispatch',
       '3PL Logistics Coordination & Freight Logs',
@@ -461,8 +775,8 @@ export const apparelModulesData: ApparelModuleDetail[] = [
     fullName: 'Shipping & Invoicing Management (SIM)',
     url: '#shipping-invoicing',
     icon: FileText,
-    title: 'Export Shipping & Documentation (SIM)',
-    description: 'Generate commercial invoices, export packing lists, bill of lading (B/L) tracking, customs declarations, and LC documentation.',
+    description:
+      'Generate commercial invoices, export packing lists, bill of lading (B/L) tracking, customs declarations, and LC documentation.',
     features: [
       'Commercial Invoice & Packing List Generator',
       'Letter of Credit (LC) & Bank Document Tracking',
@@ -477,8 +791,8 @@ export const apparelModulesData: ApparelModuleDetail[] = [
     fullName: 'Management Accounting',
     url: '#management-accounting',
     icon: Landmark,
-    title: 'Garment Enterprise Management Accounting',
-    description: 'Order-wise profitability analysis, actual factory overhead absorption, foreign exchange gain/loss, and real-time executive financial statements.',
+    description:
+      'Order-wise profitability analysis, actual factory overhead absorption, foreign exchange gain/loss, and real-time executive financial statements.',
     features: [
       'Order-Wise Profit & Loss (P&L) Ledger',
       'Actual Factory Cost & Overhead Absorption',
@@ -493,8 +807,8 @@ export const apparelModulesData: ApparelModuleDetail[] = [
     fullName: 'Analytics, Reporting and BI',
     url: '#analytics-bi',
     icon: BarChart3,
-    title: 'Executive Analytics & Factory BI Dashboards',
-    description: 'Cross-plant production performance reports, inventory turn rates, factory efficiency trends, and predictive business intelligence decision support.',
+    description:
+      'Cross-plant production performance reports, inventory turn rates, factory efficiency trends, and predictive business intelligence decision support.',
     features: [
       'Production Performance & Efficiency Trends',
       'Inventory Turn Rates & Raw Material Analysis',
@@ -503,4 +817,3 @@ export const apparelModulesData: ApparelModuleDetail[] = [
     ],
   },
 ]
-
