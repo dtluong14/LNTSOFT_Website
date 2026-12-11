@@ -36,6 +36,21 @@ import {
   Tag,
   ScanBarcode,
   Scale,
+  ClipboardList,
+  FilePlus2,
+  ListChecks,
+  Truck,
+  Smartphone,
+  Activity,
+  GitCompareArrows,
+  AlertTriangle,
+
+  QrCode,
+  Grid,
+  GitBranch,
+  Plug,
+
+  AlertCircle,
 } from 'lucide-react'
 import type {
   ShowcaseBenefitItem,
@@ -102,6 +117,21 @@ import cuttingOverview from '@/assets/components/industryPage/ListModule/12_CUTT
 import sewingOverview from '@/assets/components/industryPage/ListModule/13_SEWING/Overview.png'
 import washingOverview from '@/assets/components/industryPage/ListModule/14_WASHING/Overview.png'
 import finishingOverview from '@/assets/components/industryPage/ListModule/15_FINISHING/Overview.png'
+import shipmentPlanningOverview from '@/assets/components/industryPage/ListModule/16_SHIPMENT_PLANNING/Overview.png'
+import pickingParkingOverview from '@/assets/components/industryPage/ListModule/17_PICKING_PACKING/Overview.png'
+import dispatchShippingOverview from '@/assets/components/industryPage/ListModule/19_DISPATCH_SHIPPING/Overview.png'
+import managementAccountingOverview from '@/assets/components/industryPage/ListModule/20_MANAGEMENT_ACCOUNTING/Overview.png'
+
+import analyticsBIOverview from '@/assets/components/industryPage/ListModule/21_ANALYTICS_BI/Overview.png'
+import analyticsBI1 from '@/assets/components/industryPage/ListModule/21_ANALYTICS_BI/pic1.png'
+import analyticsBI2 from '@/assets/components/industryPage/ListModule/21_ANALYTICS_BI/pic2.png'
+import analyticsBI3 from '@/assets/components/industryPage/ListModule/21_ANALYTICS_BI/pic3.png'
+import analyticsBI4 from '@/assets/components/industryPage/ListModule/21_ANALYTICS_BI/pic4.png'
+import analyticsBI5 from '@/assets/components/industryPage/ListModule/21_ANALYTICS_BI/pic5.png'
+import analyticsBI6 from '@/assets/components/industryPage/ListModule/21_ANALYTICS_BI/pic6.png'
+import analyticsBI7 from '@/assets/components/industryPage/ListModule/21_ANALYTICS_BI/pic7.png'
+import analyticsBI8 from '@/assets/components/industryPage/ListModule/21_ANALYTICS_BI/pic8.png'
+import analyticsBI9 from '@/assets/components/industryPage/ListModule/21_ANALYTICS_BI/pic8.png'
 export type {
   ShowcaseBenefitItem,
   ShowcaseTextCard,
@@ -721,99 +751,303 @@ export const apparelModulesData: ApparelModuleDetail[] = [
 
   },
   {
-    id: 'fg-iwms',
+    id: 'shipment',
     number: 17,
-    lines: ['FG_IWMS'],
-    fullName: 'Finished Goods Inventory & WMS',
-    url: '#fg-iwms',
+    lines: ['SHIPMENT', 'PLANNING'],
+    fullName: 'Shipment Planning & Control',
+    url: '#shipment',
     icon: PackageCheck,
-    description:
-      'Carton barcode generation, multi-tier warehouse pallet allocation, carton-level packing list audit, and real-time inventory ledger.',
-    features: [
-      'Carton Barcode & Pallet Bin Location',
-      'Buyer Pre-Packing Matrix Validation',
-      'Real-Time Finished Goods Stock Balance',
-      'CBM & Container Staging Optimization',
+    description: [
+      'A comprehensive shipment planning solution designed to streamline and control the shipment preparation process, from sales order PO management to shipment scheduling and readiness coordination. The system facilitates shipment PO generation, pre-packing slip management, and shipment scheduling to ensure accurate order allocation and effective shipment planning.',
+      'It also provides shipment readiness monitoring and coordination, enabling teams to track shipment progress, manage delivery commitments, and ensure timely dispatch. This ensures end-to-end shipment visibility, better coordination between sales and warehouse operations, and improved control over customer order fulfilment.',
     ],
+    features: [
+      'Shipment PO Management',
+      'Pre-Packing Slips Management',
+      'Shipment Readiness Monitoring Console.',
+    ],
+    workflowTitle: 'Workflow',
+    workflowImage: shipmentPlanningOverview,
+    keyBenefits: [
+  {
+    icon: ClipboardList,
+    title: 'Consolidated Order & Shipment Visibility',
+    description:
+      'Provides a unified view of customer order POs and shipment requirements for effective monitoring and control.',
   },
   {
-    id: 'pick-to-pack',
+    icon: FilePlus2,
+    title: 'Streamlined Shipment PO Generation',
+    description:
+      'Simplifies shipment PO creation based on confirmed customer delivery requirements.',
+  },
+  {
+    icon: PackageCheck,
+    title: 'Pre-Packing Slip Management',
+    description:
+      'Facilitates pre-packing slip generation and management to ensure accurate shipment preparation.',
+  },
+  {
+    icon: Truck,
+    title: 'Shipment Scheduling & Delivery Tracking',
+    description:
+      'Enables efficient shipment scheduling, progress monitoring, and delivery commitment tracking.',
+  },
+  {
+    icon: Eye,
+    title: 'Shipment Readiness & Dispatch Alerts',
+    description:
+      'Provides clear visibility into shipment readiness and highlights issues that may affect planned dispatch schedules.',
+  },
+  {
+    icon: GitCompareArrows,
+    title: 'Single-Line Process vs. Schedule Summary',
+    description:
+      'Delivers single-line summaries of order progress across production stages against planned shipment schedules.',
+  },
+  {
+    icon: AlertTriangle,
+    title: 'Early Delay & Risk Detection',
+    description:
+      'Easily identifies potential production delays and shipment risks for proactive intervention and timely corrective action.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Stronger Coordination & On-Time Fulfillment',
+    description:
+      'Strengthens order monitoring, shipment coordination, and timely decision-making to meet customer delivery commitments.',
+  },
+]
+    
+  },
+  {
+    id: 'pick-pack',
     number: 18,
-    lines: ['PICK TO', 'PACK'],
-    fullName: 'Pick to Pack Management',
-    url: '#pick-to-pack',
+    lines: ['PICKING &', 'PACKING'],
+    fullName: 'Order Picking & Packing Management',
+    url: '#pick-and-pack',
     icon: Package,
     description:
-      'Ensure 100% carton accuracy with barcode scan-pack verification, solid and ratio packing rules, and automatic packing slip printing.',
+      ['A comprehensive order picking and packing solution designed to streamline finished goods picking and packing operations according to predefined packing slips. The system facilitates identification label generation and printing for pack (carton) identification, as well as warehouse location transfers throughout the process. It supports both mobile digital devices (handheld scanners/PDA) and on-screen system operations to effectively manage and control the entire picking and packing workflow.',
+        'It incorporates barcode and QR code identification, scanning, and verification to ensure accurate order picking, packing, carton identification, and inventory movements throughout the order fulfilment process, enhancing operational accuracy, inventory control, and end-to-end order traceability.',
+      ],
     features: [
-      'Solid / Assorted Ratio Pack Checking',
-      'Scan-to-Carton Weight & Quantity Audit',
-      'Automated Shipping Mark & Label Printing',
-      'Zero Shipping Error Prevention Protocol',
+      'Pre-Packing Slip-Based Picking Instruction & Management',
+      'Finished Goods Picking Management',
+      'Finished Goods Packing (Carton) & Content Management',
+      'Carton Identification Label Generation & Printing',
+      'Barcode & QR Code Generation, Scanning & Verification',
+      'Warehouse Location Transfer & Confirmation',
+      'Mobile PDA & Handheld Scanner Operations',
+      'Real-Time Picking & Packing Status Tracking',
+      'Packing Completion & Packing Slip Fulfilment Confirmation',
+      'Finished Goods Inventory Pack Transaction Updates',
     ],
+    workflowTitle: 'Workflow',
+    workflowImage: pickingParkingOverview,
+    keyBenefits: [
+  {
+    icon: ClipboardCheck,
+    title:
+      'Streamlines finished goods picking and packing operations based on predefined packing slips and customer order requirements.',
   },
   {
-    id: 'sales-distribution',
+    icon: ListChecks,
+    title:
+      'Improves picking accuracy through order-based picking instructions and quantity verification.',
+  },
+  {
+    icon: ScanBarcode,
+    title:
+      'Minimizes picking errors, quantity discrepancies, and incorrect item allocation through barcode and QR code scanning and verification.',
+  },
+  {
+    icon: Boxes,
+    title:
+      'Simplifies carton packing and consolidation while ensuring accurate carton-wise packing details and quantity records.',
+  },
+  {
+    icon: Tag,
+    title:
+      'Automates carton identification label generation and printing to improve carton identification and handling accuracy.',
+  },
+  {
+    icon: Smartphone,
+    title:
+      'Enables efficient mobile operations using PDA devices and handheld barcode/QR code scanners.',
+  },
+  {
+    icon: Activity,
+    title:
+      'Provides real-time visibility into picking and packing progress, order fulfilment status, and outstanding quantities.',
+  },
+  {
+    icon: TrendingUp,
+    title:
+      'Improves productivity, operational control, and order fulfilment accuracy.',
+  },
+]
+  },
+  {
+    id: 'fg-inventory',
     number: 19,
-    lines: ['SALES &', 'DISTRIBUTION'],
-    fullName: 'Sales & Distribution Management',
-    url: '#sales-distribution',
+    lines: ['FG INVENTORY'],
+    fullName: 'Finished Goods Inventory Management (FGIM)',
+    url: '#fg-inventory',
     icon: Globe,
     description:
       'Manage international buyer dispatch schedules, logistics agent coordination, commercial delivery notes, and retail distributor fulfillment.',
     features: [
-      'Buyer Distribution & Multi-Drop Dispatch',
-      '3PL Logistics Coordination & Freight Logs',
-      'Delivery Notes & Goods Outward Records',
-      'Real-Time Channel Inventory Visibility',
+      'Finished Goods Receiving & Inbound Acknowledgement',
+      'Pre-Final & Final Quality Audit Management',
+      'FG Stock Management & Inventory Control',
+      'FG Warehouse Layout & Storage Area Management',
+      'FG Bin Location & Put-Away Management',
+      'FG Stock Transfer, Relocation & Adjustment Management',
+      'FG Lot/Batch Management & Traceability',
+      'FG Stock Packing Slip Reservation & Order Allocation',
+      'FG Inventory Status & Availability Management',
+      'Smart PDA-Based Operations Management ',
+      'Real-Time FG Stock Monitoring & Inventory Reconciliation',
+      'FG Inventory Reporting, Analytics & Dashboards',
     ],
+    workflowTitle: 'Workflow Management',
+    workflowSteps: [
+      {
+        step: 1,
+        title: 'Customer Order Entry',
+      },
+      {
+        step: 2,
+        title: 'Order Validation & Approval',
+      },
+      {
+        step: 3,
+        title: 'Order Change Management',
+      },
+      {
+        step: 4,
+        title: 'Order Scheduling',
+      },
+      {
+        step: 5,
+        title: 'Order Release & Stock Allocation',
+      },
+    ],
+    keyBenefits: [
+  {
+    icon: Warehouse,
+    title:
+      'Provides accurate, real-time visibility into finished goods stock levels, availability, and inventory status across warehouse locations.',
   },
   {
-    id: 'shipping-invoicing',
+    icon: QrCode,
+    title:
+      'Automates finished goods identification and inventory tracking through barcode/QR code and smart scanning devices.',
+  },
+  {
+    icon: Grid,
+    title:
+      'Optimizes warehouse space utilization through structured storage allocation, bin location management, and intelligent put-away operations.',
+  },
+  {
+    icon: GitBranch,
+    title:
+      'Ensures end-to-end finished goods traceability from production completion and quality inspection through warehouse storage and dispatch.',
+  },
+  {
+    icon: Plug,
+    title:
+      'Enables seamless data exchange and coordinated business operations through integration with third-party applications and other enterprise systems.',
+  },
+  {
+    icon: Zap,
+    title:
+      'Enhances warehouse productivity by reducing manual processes through automated inventory transactions, mobile PDA operations, and real-time stock updates.',
+  },
+  {
+    icon: AlertCircle,
+    title:
+      'Identifies stock discrepancies, inventory ageing, and potential storage issues early to enable proactive corrective actions.',
+  },
+  {
+    icon: ClipboardCheck,
+    title:
+      'Maintains accurate inventory transaction records, quality inspection results, and finished goods status information to support audit requirements and quality compliance.',
+  },
+]
+    
+  },
+  {
+    id: 'dispatch-shipping',
     number: 20,
-    lines: ['SHIPPING &', 'INVOICING'],
-    fullName: 'Shipping & Invoicing Management (SIM)',
-    url: '#shipping-invoicing',
+    lines: ['FG DISPATCH', '& SHIPPING'],
+    fullName: 'Finished Goods (FG) Dispatch & Shipment Management',
+    url: '#dispatch-shipping',
     icon: FileText,
     description:
-      'Generate commercial invoices, export packing lists, bill of lading (B/L) tracking, customs declarations, and LC documentation.',
-    features: [
-      'Commercial Invoice & Packing List Generator',
-      'Letter of Credit (LC) & Bank Document Tracking',
-      'Container Stuffing Plan & Seal Recording',
-      'Export Customs & Certificate of Origin Logs',
+    [
+      'A comprehensive finished goods dispatch and shipment management process that provides an integrated platform to manage and control finished goods dispatch and shipment activities, ensuring accurate order fulfilment and timely shipment processing. The system facilitates packing slip preparation, shipment loading and completion confirmation, and finished goods inventory updates based on actual shipped quantities.',
+      'It also supports shipping documentation management and commercial invoice generation to ensure accurate shipment records, proper documentation, and efficient coordination throughout the dispatch and shipment process.',
+      'Through seamless integration with finished goods inventory, warehouse, and order management operations, the solution enhances shipment accuracy, inventory control, operational visibility, and overall order fulfilment efficiency.'
     ],
+    images: [
+      dispatchShippingOverview
+    ]
   },
   {
     id: 'management-accounting',
     number: 21,
     lines: ['MANAGEMENT', 'ACCOUNTING'],
-    fullName: 'Management Accounting',
+    fullName: 'Management Accounting & Financial Reporting',
     url: '#management-accounting',
     icon: Landmark,
     description:
-      'Order-wise profitability analysis, actual factory overhead absorption, foreign exchange gain/loss, and real-time executive financial statements.',
-    features: [
-      'Order-Wise Profit & Loss (P&L) Ledger',
-      'Actual Factory Cost & Overhead Absorption',
-      'Accounts Receivable (AR) & Buyer Aging',
-      'Real-time Balance Sheet & Cashflow Forecast',
-    ],
+      [
+        'A comprehensive management accounting solution designed to provide accurate financial insights, monitor operational costs and expenses, and support effective budget planning and control. The system facilitates management financial reporting, department-wise and business-unit cost analysis, revenue and expenditure analysis, cost allocation, and profitability analysis.',
+        'It also provides comprehensive budget management capabilities, including annual and periodic budget planning, departmental budget allocation, budget utilization monitoring, budget vs. actual expenditure analysis, variance analysis, and budget forecasting. Through consolidated financial reporting, analytical dashboards, and performance monitoring, the solution enables management to make informed business decisions, strengthen financial control, optimize resource utilization, and improve overall business profitability.',
+      ],
+    images: [
+      managementAccountingOverview
+    ]
   },
   {
     id: 'analytics-bi',
     number: 22,
-    lines: ['ANALYTICS,', 'BI & REPORTS'],
-    fullName: 'Analytics, Reporting and BI',
+    lines: ['ANALYTICS,', 'REPORTING & BI'],
+    fullName: 'Integrated Business Intelligence, Operational Analytics & Performance Reporting',
     url: '#analytics-bi',
     icon: BarChart3,
     description:
-      'Cross-plant production performance reports, inventory turn rates, factory efficiency trends, and predictive business intelligence decision support.',
+      [
+        'An integrated business intelligence and analytics designed to transform operational and business data into meaningful insights for effective monitoring, analysis, and decision-making. The system consolidates data across key business functions, providing comprehensive visibility into production performance, order execution, inventory management, quality performance, shipment activities, and overall operational efficiency.',
+        'Through interactive dashboards, real-time performance monitoring, analytical reports, and configurable Key Performance Indicators (KPIs), the solution enables users to evaluate actual performance against planned targets, identify operational bottlenecks, detect performance deviations, and monitor business trends. It empowers management with timely, accurate, and actionable information to support informed decision-making, optimize resource utilization, improve operational performance, and drive continuous business improvement.',
+      ],
+
     features: [
-      'Production Performance & Efficiency Trends',
-      'Inventory Turn Rates & Raw Material Analysis',
-      'Garment Manufacturing Cost Analysis Reports',
-      'Executive KPI Dashboards & Decision Support',
+      'Overall Order Performance Monitoring & Analytics',
+      'Production Predictability Analysis',
+      'Order & Shipment Performance Analytics',
+      'Inventory & Warehouse Analytics',
+      'Quality Performance Analytics',
+      'Factory & Department-Wise Performance Analysis',
+      'Management Information (MI) Reporting',
+      'Interactive Dashboards & Data Visualization',
+      'KPI Monitoring & Performance Reports',
+      'Business Intelligence & Decision Support',
+    ],
+    workflowTitle: 'Workflow',
+    workflowImage: analyticsBIOverview,
+    images: [
+      analyticsBI1,
+      analyticsBI2,
+      analyticsBI3,
+      analyticsBI4,
+      analyticsBI5,
+      analyticsBI6,
+      analyticsBI7,
+      analyticsBI8,
+      analyticsBI9,
     ],
   },
 ]

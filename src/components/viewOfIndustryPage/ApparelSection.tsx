@@ -133,7 +133,7 @@ export default function ApparelSection() {
           {/* 1. KHUNG ẢNH TOÀN CẢNH NỀN RỘNG (WIDE HORIZON IMAGE) */}
           <div className="relative w-full h-[460px] sm:h-[500px] lg:h-[540px] overflow-hidden">
             <img
-              src={smartWarehouseBanner}
+              src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1200&q=80"
               alt="FXPRO Apparel ERP & MES Smart Factory Operation"
               className="w-full h-full object-cover object-center lg:object-right transition-transform duration-1000 ease-out group-hover:scale-105"
             />
