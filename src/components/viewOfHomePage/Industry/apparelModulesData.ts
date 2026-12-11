@@ -985,15 +985,57 @@ export const apparelModulesData: ApparelModuleDetail[] = [
     fullName: 'Finished Goods (FG) Dispatch & Shipment Management',
     url: '#dispatch-shipping',
     icon: FileText,
-    description:
-    [
-      'A comprehensive finished goods dispatch and shipment management process that provides an integrated platform to manage and control finished goods dispatch and shipment activities, ensuring accurate order fulfilment and timely shipment processing. The system facilitates packing slip preparation, shipment loading and completion confirmation, and finished goods inventory updates based on actual shipped quantities.',
-      'It also supports shipping documentation management and commercial invoice generation to ensure accurate shipment records, proper documentation, and efficient coordination throughout the dispatch and shipment process.',
-      'Through seamless integration with finished goods inventory, warehouse, and order management operations, the solution enhances shipment accuracy, inventory control, operational visibility, and overall order fulfilment efficiency.'
+    description: [
+      'The system provides an integrated platform to manage and control finished goods dispatch and shipment activities, ensuring accurate order fulfilment and timely shipment processing. It also facilitates shipping documentation management and commercial invoice generation for maintaining proper documentation and accurate shipment records.',
     ],
-    images: [
-      dispatchShippingOverview
-    ]
+    textCards: [
+      {
+        title: 'Pre-Shipment Packing Slip Preparation',
+        image: 'https://picsum.photos/seed/fg-step-1/200/140',
+        description: 'Create packing slips for upcoming shipments.',
+      },
+      {
+        title: 'FG Allocation & Availability Verification',
+        image: 'https://picsum.photos/seed/fg-step-2/200/140',
+        description: 'Confirm FG availability and allocate stock.',
+      },
+      {
+        title: 'Packing Slip Finalization & Shipment Verification',
+        image: 'https://picsum.photos/seed/fg-step-3/200/140',
+        description: 'Finalize packing slips and verify shipment details.',
+      },
+      {
+        title: 'Shipment Loading & Quantity Confirmation',
+        image: 'https://picsum.photos/seed/fg-step-4/200/140',
+        description: 'Load goods and confirm shipped quantities.',
+      },
+      {
+        title: 'Shipment Completion & Dispatch Confirmation',
+        image: 'https://picsum.photos/seed/fg-step-5/200/140',
+        description: 'Confirm shipment and update dispatch status.',
+      },
+      {
+        title: 'FG Inventory Update',
+        image: 'https://picsum.photos/seed/fg-step-6/200/140',
+        description: 'Update FG inventory based on actual shipped quantities.',
+      },
+      {
+        title: 'Shipping Documentation Management',
+        image: 'https://picsum.photos/seed/fg-step-7/200/140',
+        description: 'Prepare and manage shipping documents (e.g. B/L, C/O).',
+      },
+      {
+        title: 'Commercial Invoice Generation',
+        image: 'https://picsum.photos/seed/fg-step-8/200/140',
+        description: 'Generate commercial invoice for the shipment.',
+      },
+    ],
+    keyBenefits: [
+      { title: 'Accurate Dispatch' },
+      { title: 'Inventory Accuracy' },
+      { title: 'Full Traceability' },
+      { title: 'Operational Efficiency' },
+    ],
   },
   {
     id: 'management-accounting',
@@ -1004,24 +1046,52 @@ export const apparelModulesData: ApparelModuleDetail[] = [
     icon: Landmark,
     description:
       [
-        'A comprehensive management accounting solution designed to provide accurate financial insights, monitor operational costs and expenses, and support effective budget planning and control. The system facilitates management financial reporting, department-wise and business-unit cost analysis, revenue and expenditure analysis, cost allocation, and profitability analysis.',
-        'It also provides comprehensive budget management capabilities, including annual and periodic budget planning, departmental budget allocation, budget utilization monitoring, budget vs. actual expenditure analysis, variance analysis, and budget forecasting. Through consolidated financial reporting, analytical dashboards, and performance monitoring, the solution enables management to make informed business decisions, strengthen financial control, optimize resource utilization, and improve overall business profitability.',
+        'The system facilitates consolidated financial reporting, operational cost analysis, profitability monitoring, and budget management through analytical dashboards and performance insights. It strengthens financial control, optimizes resource utilization, and supports informed decision-making to improve overall business profitability.',
       ],
-    images: [
-      managementAccountingOverview
-    ]
+    listGroups: [
+      {
+        title: '1. Management Financial Reporting & Analysis',
+        icon: FileText,
+        items: [
+          'Management Financial Reports',
+          'Revenue & Expenditure Analysis',
+          'Department-Wise & Business-Unit Financial Analysis',
+          'Cost Centre-Wise Cost & Expense Analysis',
+          'Factory-Wise Financial Performance Analysis',
+          'Operational Expense Performance Monitoring',
+          'Revenue & Profitability Trend Analysis',
+          'Financial KPI Monitoring & Analysis',
+          'Management Accounting Dashboards & Reports',
+        ],
+      },
+      {
+        title: '2. Operational Cost & Profitability Analysis',
+        icon: BarChart3,
+        items: [
+          'Production Cost Performance Analysis',
+          'Direct & Indirect Cost Analysis',
+          'Manufacturing Overhead Analysis',
+          'Labour Cost & Production Efficiency Analysis',
+          'Factory-Wise Cost Performance Comparison',
+          'Product, Style & Customer-Wise Profitability Analysis',
+          'Cost Allocation & Distribution Analysis',
+          'Factory-Wise Financial Performance Monitoring',
+          'Departmental Financial Performance Analysis',
+          'Management Performance Dashboards',
+        ],
+      },
+    ],
   },
   {
     id: 'analytics-bi',
     number: 22,
     lines: ['ANALYTICS,', 'REPORTING & BI'],
-    fullName: 'Integrated Business Intelligence, Operational Analytics & Performance Reporting',
+    fullName: 'Integrated Business Intelligence, Operational Analytics & Performance Reporting – Overview',
     url: '#analytics-bi',
     icon: BarChart3,
     description:
       [
-        'An integrated business intelligence and analytics designed to transform operational and business data into meaningful insights for effective monitoring, analysis, and decision-making. The system consolidates data across key business functions, providing comprehensive visibility into production performance, order execution, inventory management, quality performance, shipment activities, and overall operational efficiency.',
-        'Through interactive dashboards, real-time performance monitoring, analytical reports, and configurable Key Performance Indicators (KPIs), the solution enables users to evaluate actual performance against planned targets, identify operational bottlenecks, detect performance deviations, and monitor business trends. It empowers management with timely, accurate, and actionable information to support informed decision-making, optimize resource utilization, improve operational performance, and drive continuous business improvement.',
+        'An integrated analytics and reporting solution that provides real-time visibility into business and operational performance through interactive dashboards, KPI monitoring, and analytical reports. It helps identify performance gaps, optimize resource utilization, and support informed decision-making for continuous business improvement.',
       ],
 
     features: [

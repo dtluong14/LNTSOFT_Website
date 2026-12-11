@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react'
 import {
+  ArrowRight,
   CheckCircle2,
   GitBranch,
   Image as ImageIcon,
@@ -21,9 +22,17 @@ export interface ShowcaseBenefitItem {
 }
 
 export interface ShowcaseTextCard {
+  step?: string | number
   label?: string
   title: string
   description?: string
+  image?: string
+}
+
+export interface ShowcaseListGroup {
+  title: string
+  icon?: React.ComponentType<{ size?: number; className?: string }>
+  items: string[]
 }
 
 export interface ShowcaseModalItem {
@@ -42,10 +51,11 @@ export interface ShowcaseModalItem {
   workflowSteps?: ShowcaseWorkflowStep[]
   workflowImage?: string
 
-  // Dưới: Hiện theo dữ liệu truyền vào (keyBenefits | textCards | images)
+  // Dưới: Hiện theo dữ liệu truyền vào (keyBenefits | textCards | listGroups | images)
   images?: string[]
   keyBenefits?: ShowcaseBenefitItem[]
   textCards?: Array<string | ShowcaseTextCard>
+  listGroups?: ShowcaseListGroup[]
 
   url?: string
 }
@@ -292,19 +302,130 @@ function ImageDeck({
                 zIndex: idx + 1,
               } as React.CSSProperties
             }
-            className={`relative ${cardSizeClass} shrink-0 rounded-2xl border-2 border-white bg-background p-1 ring-1 ring-slate-200/90 shadow-[0_14px_30px_-10px_rgba(15,23,42,0.22)] transition-all duration-300 ease-out [transform:translateY(var(--card-y))_rotate(var(--card-tilt))] hover:[transform:translateY(-6px)_rotate(0deg)_scale(1.05)] hover:!z-50 hover:ring-lnt-blue/50 hover:shadow-[0_24px_45px_-12px_rgba(15,23,42,0.35)] ${
+            className={`relative ${cardSizeClass} shrink-0 overflow-hidden rounded-2xl border-2 border-white bg-surface ring-1 ring-slate-200/90 shadow-[0_14px_30px_-10px_rgba(15,23,42,0.22)] transition-all duration-300 ease-out [transform:translateY(var(--card-y))_rotate(var(--card-tilt))] hover:[transform:translateY(-6px)_rotate(0deg)_scale(1.05)] hover:!z-50 hover:ring-lnt-blue/50 hover:shadow-[0_24px_45px_-12px_rgba(15,23,42,0.35)] ${
               idx > 0 ? overlapClass : ''
             }`}
           >
-            <div className="h-full w-full overflow-hidden rounded-xl bg-surface flex items-center justify-center">
-              <img
-                src={src}
-                alt={`${item.fullName} preview ${idx + 1}`}
-                className="h-full w-full object-contain block"
-              />
-            </div>
+            <img
+              src={src}
+              alt={`${item.fullName} preview ${idx + 1}`}
+              className="h-full w-full object-cover object-top block"
+            />
           </div>
         ))}
+      </div>
+    </div>
+  )
+}
+
+function ListGroupsGrid({ groups }: { groups: ShowcaseListGroup[] }) {
+  return (
+    <div
+      className={`grid gap-4 w-full ${
+        groups.length === 1 ? 'grid-cols-1 max-w-2xl mx-auto' : 'grid-cols-1 md:grid-cols-2'
+      }`}
+    >
+      {groups.map((group, gIdx) => {
+        const isPrimary = gIdx % 2 === 0
+        const Icon = group.icon
+        return (
+          <div
+            key={gIdx}
+            className={`rounded-2xl border-2 bg-white overflow-hidden flex flex-col shadow-xs ${
+              isPrimary ? 'border-lnt-blue/60' : 'border-emerald-500/60'
+            }`}
+          >
+            <div
+              className={`px-3.5 py-2.5 flex items-center gap-2.5 border-b ${
+                isPrimary
+                  ? 'bg-lnt-blue/10 border-lnt-blue/20 text-lnt-navy'
+                  : 'bg-emerald-500/10 border-emerald-500/20 text-emerald-950'
+              }`}
+            >
+              {Icon && (
+                <div
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white shadow-xs ${
+                    isPrimary ? 'bg-lnt-blue' : 'bg-emerald-600'
+                  }`}
+                >
+                  <Icon size={16} />
+                </div>
+              )}
+              <div className="text-xs sm:text-sm font-bold leading-snug">
+                {group.title}
+              </div>
+            </div>
+
+            <div className="p-2.5 space-y-1.5">
+              {group.items.map((text, iIdx) => (
+                <div
+                  key={iIdx}
+                  className={`flex items-center gap-2 rounded-full px-2 py-1 text-[11px] sm:text-xs font-medium ${
+                    isPrimary ? 'bg-lnt-blue/8 text-lnt-navy' : 'bg-emerald-500/8 text-emerald-950'
+                  }`}
+                >
+                  <span
+                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white tabular-nums ${
+                      isPrimary ? 'bg-lnt-blue' : 'bg-emerald-600'
+                    }`}
+                  >
+                    {iIdx + 1}
+                  </span>
+                  <span className="leading-snug">{text}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+function StepCardsRow({ cards }: { cards: ShowcaseTextCard[] }) {
+  return (
+    <div className="w-full overflow-x-auto custom-scrollbar pt-3.5 pb-1">
+      <div className="flex items-stretch gap-0.5 min-w-max">
+        {cards.map((card, idx) => {
+          const stepNo = card.step != null ? String(card.step) : String(idx + 1)
+
+          return (
+            <div key={idx} className="flex items-center gap-0.5">
+              <div className="relative w-[152px] sm:w-[160px] h-full rounded-xl border border-lnt-blue/35 bg-white px-1.5 pt-3.5 pb-2 grid grid-rows-[2.5rem_5rem_1fr] items-center justify-items-center text-center shadow-xs hover:border-lnt-blue transition-colors">
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 flex h-6 w-6 items-center justify-center rounded-full bg-lnt-blue text-[11px] font-bold text-white tabular-nums shadow-xs ring-2 ring-white">
+                  {stepNo}
+                </span>
+                <div className="flex items-center justify-center text-[11px] font-bold text-lnt-navy leading-[1.25] [text-wrap:balance]">
+                  {card.title}
+                </div>
+                <div className="h-20 w-full overflow-hidden rounded-lg bg-surface/50 flex items-center justify-center">
+                  {card.image && (
+                    <img
+                      src={card.image}
+                      alt={card.title}
+                      className="h-full w-full object-cover"
+                    />
+                  )}
+                </div>
+                {card.description ? (
+                  <p className="self-start pt-2 text-[10.5px] text-body-muted leading-[1.35] [text-wrap:pretty]">
+                    {card.description}
+                  </p>
+                ) : (
+                  <span />
+                )}
+              </div>
+
+              {idx < cards.length - 1 && (
+                <ArrowRight
+                  size={13}
+                  className="shrink-0 text-lnt-blue"
+                  aria-hidden="true"
+                />
+              )}
+            </div>
+          )
+        })}
       </div>
     </div>
   )
@@ -475,6 +596,21 @@ export function ModuleShowcaseBody({
           <div className="flex-1 flex items-center justify-center min-h-0">
             <ImageDeck item={activeItem} images={combinedImages} large />
           </div>
+        ) : (activeItem.listGroups?.length ?? 0) > 0 ? (
+          <ListGroupsGrid groups={activeItem.listGroups ?? []} />
+        ) : (activeItem.textCards?.length ?? 0) > 0 ? (
+          <>
+            <StepCardsRow
+              cards={(activeItem.textCards ?? []).map((c) =>
+                typeof c === 'string' ? { title: c } : c
+              )}
+            />
+            {(activeItem.keyBenefits?.length ?? 0) > 0 && (
+              <div className="shrink-0 flex flex-col pt-2 border-t border-slate-200/80">
+                <BottomSection item={activeItem} galleryImages={[]} />
+              </div>
+            )}
+          </>
         ) : hasExtraBottom || !hideEmptyGallery ? (
           <div className="shrink-0 flex flex-col">
             <BottomSection item={activeItem} galleryImages={[]} />
