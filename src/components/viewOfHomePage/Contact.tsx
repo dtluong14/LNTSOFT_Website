@@ -1,162 +1,292 @@
-import { motion } from 'framer-motion'
-import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
+import { useState, type FormEvent } from 'react'
+import {
+  ChevronRight,
+  ChevronUp,
+  Globe,
+  Mail,
+  MapPin,
+  Phone,
+} from 'lucide-react'
 
-const contactInfo = [
+const quickLinks = [
+  { label: 'About Us', href: '#about' },
+  { label: 'FXPRO Product Suite', href: '#products' },
+  { label: 'Solutions', href: '#solutions' },
+  { label: 'Industries', href: '#industries' },
+  { label: 'Resources', href: '#resources' },
+  { label: 'News & Events', href: '#news' },
+  { label: 'Contact Us', href: '#contact' },
+]
+
+const contactItems = [
   {
-    icon: Mail,
-    label: 'Email',
-    value: 'info@lnt-soft.com',
-    href: 'mailto:info@lnt-soft.com',
+    icon: MapPin,
+    text: '123 Business Avenue, Ho Chi Minh City, Vietnam',
+    href: undefined,
   },
   {
     icon: Phone,
-    label: 'Phone',
-    value: '+94 11 280 5000',
-    href: 'tel:+94112805000',
+    text: '+84 28 1234 5678',
+    href: 'tel:+842812345678',
   },
   {
-    icon: MapPin,
-    label: 'Location',
-    value: 'Sri Lanka',
+    icon: Mail,
+    text: 'info@lntsoft.com',
+    href: 'mailto:info@lntsoft.com',
   },
 ]
 
-function Contact() {
+function LinkedInIcon({ size = 16 }: { size?: number }) {
   return (
-    <section id="contact" className="section-padding relative overflow-hidden bg-background">
-      <div className="pointer-events-none absolute -right-40 -top-40 h-[450px] w-[450px] rounded-full bg-lnt-cyan/10 blur-[100px] transform-gpu" />
-      <div className="pointer-events-none absolute -bottom-40 -left-40 h-[400px] w-[400px] rounded-full bg-lnt-blue/10 blur-[100px] transform-gpu" />
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+    </svg>
+  )
+}
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="overflow-hidden rounded-[2.5rem] bg-lnt-navy shadow-2xl shadow-lnt-navy/15">
-          <div className="relative">
-            <div className="pointer-events-none absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full border border-white/5" />
-            <div className="pointer-events-none absolute -right-20 -top-20 h-[360px] w-[360px] rounded-full border border-lnt-cyan/10" />
-            <div className="pointer-events-none absolute right-20 top-20 h-64 w-64 rounded-full bg-lnt-blue/15 blur-3xl transform-gpu" />
+function YouTubeIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+    </svg>
+  )
+}
 
-            <div className="relative z-10 grid gap-12 p-8 sm:p-12 lg:grid-cols-[1.1fr_0.9fr] lg:p-16">
-              <div>
-                <motion.div
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: false, amount: 0.15 }}
-                  transition={{ duration: 0.7 }}
-                  className="mb-5 flex items-center gap-3"
+const socialLinks = [
+  { label: 'LinkedIn', icon: LinkedInIcon, href: '#linkedin' },
+  { label: 'YouTube', icon: YouTubeIcon, href: '#youtube' },
+  { label: 'Website', icon: Globe, href: '#website' },
+]
+
+const legalLinks = [
+  { label: 'Privacy Policy', href: '#privacy' },
+  { label: 'Terms of Use', href: '#terms' },
+  { label: 'Sitemap', href: '#sitemap' },
+]
+
+function Contact() {
+  const [email, setEmail] = useState('')
+  const [subscribed, setSubscribed] = useState(false)
+
+  const handleSubscribe = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    if (!email.trim()) return
+    setSubscribed(true)
+    setEmail('')
+  }
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  return (
+    <footer
+      id="contact"
+      className="relative overflow-hidden bg-gradient-to-br from-[#061838] via-[#092452] to-[#0a2f6e] text-white"
+    >
+      {/* Subtle decorative wave/glow in bottom right */}
+      <div className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-[520px] rounded-full bg-lnt-blue/20 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-0 right-0 h-44 w-2/3 bg-gradient-to-tl from-lnt-blue/15 via-transparent to-transparent" />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-6 pt-14 pb-8 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          {/* Column 1: Brand */}
+          <div className="lg:col-span-3">
+            <a href="#" className="inline-block">
+              <div className="text-3xl font-extrabold tracking-tight leading-none">
+                <span className="text-white">LNT</span>
+                <span className="text-[#1e88ff]">SOFT</span>
+              </div>
+              <div className="mt-1 text-xs font-medium text-slate-300">
+                Enterprise Management Software
+              </div>
+            </a>
+
+            <div className="mt-4 h-0.5 w-10 bg-lnt-cyan" />
+
+            <p className="mt-4 text-sm leading-relaxed text-slate-300">
+              Delivering intelligent ERP &amp; MES solutions for the apparel industry,
+              helping businesses operate smarter, grow stronger.
+            </p>
+
+            <div className="mt-6 flex items-center gap-3">
+              {socialLinks.map((social) => {
+                const Icon = social.icon
+                return (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    aria-label={social.label}
+                    className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors duration-200 hover:bg-[#1e88ff]"
+                  >
+                    <Icon size={16} />
+                  </a>
+                )
+              })}
+            </div>
+          </div>
+
+          {/* Column 2: Quick Links */}
+          <div className="lg:col-span-3">
+            <h3 className="text-base font-bold text-white">Quick Links</h3>
+            <div className="mt-2 h-0.5 w-8 bg-[#1e88ff]" />
+
+            <ul className="mt-5 space-y-2.5">
+              {quickLinks.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    className="group flex items-center justify-between text-sm text-slate-300 transition-colors duration-200 hover:text-white"
+                  >
+                    <span>{link.label}</span>
+                    <ChevronRight
+                      size={14}
+                      className="text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-lnt-cyan"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Contact Us */}
+          <div className="lg:col-span-3">
+            <h3 className="text-base font-bold text-white">Contact Us</h3>
+            <div className="mt-2 h-0.5 w-8 bg-[#1e88ff]" />
+
+            <ul className="mt-5 space-y-4">
+              {contactItems.map((item) => {
+                const Icon = item.icon
+                const content = (
+                  <div className="flex items-start gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1273eb] text-white shadow-sm">
+                      <Icon size={16} />
+                    </span>
+                    <span className="pt-1 text-sm leading-snug text-slate-300">
+                      {item.text}
+                    </span>
+                  </div>
+                )
+
+                return (
+                  <li key={item.text}>
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        className="block transition-opacity duration-200 hover:opacity-85"
+                      >
+                        {content}
+                      </a>
+                    ) : (
+                      content
+                    )}
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+
+          {/* Column 4: Stay Connected */}
+          <div className="lg:col-span-3">
+            <h3 className="text-base font-bold text-white">Stay Connected</h3>
+            <div className="mt-2 h-0.5 w-8 bg-[#1e88ff]" />
+
+            <p className="mt-5 text-sm leading-relaxed text-slate-300">
+              Get the latest updates on our products, industry insights and events.
+            </p>
+
+            <form onSubmit={handleSubscribe} className="mt-4">
+              <div className="flex overflow-hidden rounded-lg bg-white shadow-md">
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value)
+                    if (subscribed) setSubscribed(false)
+                  }}
+                  placeholder="Your email address"
+                  className="w-full min-w-0 bg-transparent px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  className="shrink-0 bg-[#1273eb] px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#0d5ec4]"
                 >
-                  <span className="h-px w-8 bg-lnt-cyan" />
-                  <span className="text-xs font-semibold uppercase tracking-[0.28em] text-lnt-cyan">
-                    Contact Us
-                  </span>
-                </motion.div>
+                  Subscribe
+                </button>
+              </div>
+              {subscribed && (
+                <p className="mt-2 text-xs text-lnt-cyan">
+                  Thank you for subscribing!
+                </p>
+              )}
+            </form>
+          </div>
+        </div>
 
-                <motion.h2
-                  initial={{ opacity: 0, y: 35 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: false, amount: 0.15 }}
-                  transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                  className="heading-hero max-w-2xl text-white"
-                >
-                  Schedule an Enterprise{' '}
-                  <span className="text-lnt-cyan">Consultation & Demo.</span>
-                </motion.h2>
+        {/* Bottom bar */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-6 text-xs text-slate-300 lg:flex-row">
+          <div>
+            &copy; 2025 <span className="font-semibold text-white">LNTSOFT</span>. All
+            rights reserved.
+          </div>
 
-                <motion.p
-                  initial={{ opacity: 0, y: 25 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: false, amount: 0.15 }}
-                  transition={{ duration: 0.8, delay: 0.15 }}
-                  className="text-lead mt-7 max-w-xl text-slate-300"
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            {legalLinks.map((link, idx) => (
+              <span key={link.label} className="flex items-center gap-3">
+                <a
+                  href={link.href}
+                  className="transition-colors duration-200 hover:text-white"
                 >
-                  Whether you are planning a modern ERP rollout, optimizing factory shop-floor
-                  MES, or integrating high-security FinTech infrastructure, our senior architects
-                  are ready to conduct a dedicated feasibility audit.
-                </motion.p>
+                  {link.label}
+                </a>
+                {idx < legalLinks.length - 1 && (
+                  <span className="text-white/30">|</span>
+                )}
+              </span>
+            ))}
+          </div>
 
-                <motion.a
-                  href="mailto:info@lnt-soft.com?subject=Enterprise%20Software%20Consultation%20Request"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: false, amount: 0.15 }}
-                  transition={{ duration: 0.7, delay: 0.25 }}
-                  className="btn-brand-primary group mt-9 bg-background py-3.5 text-lnt-navy shadow-none hover:bg-lnt-cyan hover:text-lnt-navy"
-                >
-                  Schedule Live Demo
-                  <ArrowUpRight size={17} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </motion.a>
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 border-r border-white/15 pr-4">
+              <div className="text-center leading-tight">
+                <div className="text-sm font-black tracking-wide text-white">ISO</div>
+                <div className="text-[10px] text-slate-300">9001:2015</div>
               </div>
 
-              <motion.div
-                initial={{ opacity: 0, x: 40 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: false, amount: 0.15 }}
-                transition={{ duration: 0.9, delay: 0.15 }}
-                className="flex flex-col justify-end"
-              >
-                <div className="space-y-3">
-                  {contactInfo.map((item, index) => {
-                    const Icon = item.icon
-                    const cardClassName =
-                      'group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm transition-all duration-300 hover:border-lnt-cyan/30 hover:bg-white/[0.08]'
-                    const cardContent = (
-                      <>
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-lnt-cyan transition-all duration-300 group-hover:bg-lnt-cyan group-hover:text-white">
-                          <Icon size={19} strokeWidth={1.7} />
-                        </div>
-
-                        <div className="min-w-0">
-                          <div className="text-xs uppercase tracking-[0.18em] text-slate-400">
-                            {item.label}
-                          </div>
-                          <div className="mt-1 truncate text-sm font-medium text-slate-100">
-                            {item.value}
-                          </div>
-                        </div>
-
-                        {item.href && (
-                          <ArrowUpRight
-                            size={17}
-                            className="ml-auto shrink-0 text-white/20 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-lnt-cyan"
-                          />
-                        )}
-                      </>
-                    )
-
-                    if (!item.href) {
-                      return (
-                        <motion.div
-                          key={item.label}
-                          initial={{ opacity: 0, y: 20 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          viewport={{ once: false, amount: 0.15 }}
-                          transition={{ duration: 0.6, delay: 0.25 + index * 0.1 }}
-                          className={cardClassName}
-                        >
-                          {cardContent}
-                        </motion.div>
-                      )
-                    }
-
-                    return (
-                      <motion.a
-                        key={item.label}
-                        href={item.href}
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: false, amount: 0.15 }}
-                        transition={{ duration: 0.6, delay: 0.25 + index * 0.1 }}
-                        className={cardClassName}
-                      >
-                        {cardContent}
-                      </motion.a>
-                    )
-                  })}
+              <div className="flex items-center gap-1.5 border-l border-white/15 pl-4">
+                <div className="grid grid-cols-2 gap-0.5">
+                  <span className="h-2 w-2 bg-white" />
+                  <span className="h-2 w-2 bg-white" />
+                  <span className="h-2 w-2 bg-white" />
+                  <span className="h-2 w-2 bg-white" />
                 </div>
-              </motion.div>
+                <div className="leading-tight">
+                  <div className="text-[11px] font-semibold text-white">Microsoft</div>
+                  <div className="text-[9px] text-slate-300">Solutions Partner</div>
+                </div>
+              </div>
+
+              <div className="border-l border-white/15 pl-4 text-center leading-tight">
+                <div className="text-[11px] font-extrabold tracking-wider text-white">
+                  ORACLE
+                </div>
+                <div className="text-[10px] text-slate-300">Partner</div>
+              </div>
             </div>
+
+            <button
+              type="button"
+              onClick={scrollToTop}
+              aria-label="Scroll to top"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1273eb] text-white shadow-md transition-colors duration-200 hover:bg-[#0d5ec4]"
+            >
+              <ChevronUp size={18} />
+            </button>
           </div>
         </div>
       </div>
-    </section>
+    </footer>
   )
 }
 

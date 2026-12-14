@@ -119,7 +119,17 @@ import washingOverview from '@/assets/components/industryPage/ListModule/14_WASH
 import finishingOverview from '@/assets/components/industryPage/ListModule/15_FINISHING/Overview.png'
 import shipmentPlanningOverview from '@/assets/components/industryPage/ListModule/16_SHIPMENT_PLANNING/Overview.png'
 import pickingParkingOverview from '@/assets/components/industryPage/ListModule/17_PICKING_PACKING/Overview.png'
+import finishGoodOverview from '@/assets/components/industryPage/ListModule/18_FG_INVENTORY/Overview.png'
 import dispatchShippingOverview from '@/assets/components/industryPage/ListModule/19_DISPATCH_SHIPPING/Overview.png'
+import dispatchShipping1 from '@/assets/components/industryPage/ListModule/19_DISPATCH_SHIPPING/pic1.png'
+import dispatchShipping2 from '@/assets/components/industryPage/ListModule/19_DISPATCH_SHIPPING/pic2.png'
+import dispatchShipping3 from '@/assets/components/industryPage/ListModule/19_DISPATCH_SHIPPING/pic3.png'
+import dispatchShipping4 from '@/assets/components/industryPage/ListModule/19_DISPATCH_SHIPPING/pic4.png'
+import dispatchShipping5 from '@/assets/components/industryPage/ListModule/19_DISPATCH_SHIPPING/pic5.png'
+import dispatchShipping6 from '@/assets/components/industryPage/ListModule/19_DISPATCH_SHIPPING/pic6.png'
+import dispatchShipping7 from '@/assets/components/industryPage/ListModule/19_DISPATCH_SHIPPING/pic7.png'
+import dispatchShipping8 from '@/assets/components/industryPage/ListModule/19_DISPATCH_SHIPPING/pic8.png'
+
 import managementAccountingOverview from '@/assets/components/industryPage/ListModule/20_MANAGEMENT_ACCOUNTING/Overview.png'
 
 import analyticsBIOverview from '@/assets/components/industryPage/ListModule/21_ANALYTICS_BI/Overview.png'
@@ -494,6 +504,7 @@ export const apparelModulesData: ApparelModuleDetail[] = [
       'MO Production Status Tracking',
       'MO Control & Management',
     ],
+    
     workflowTitle: 'Workflow',
     workflowImage: mo_managementOverview,
     images: [
@@ -828,18 +839,12 @@ export const apparelModulesData: ApparelModuleDetail[] = [
     url: '#pick-and-pack',
     icon: Package,
     description:
-      ['A comprehensive order picking and packing solution designed to streamline finished goods picking and packing operations according to predefined packing slips. The system facilitates identification label generation and printing for pack (carton) identification, as well as warehouse location transfers throughout the process. It supports both mobile digital devices (handheld scanners/PDA) and on-screen system operations to effectively manage and control the entire picking and packing workflow.',
-        'It incorporates barcode and QR code identification, scanning, and verification to ensure accurate order picking, packing, carton identification, and inventory movements throughout the order fulfilment process, enhancing operational accuracy, inventory control, and end-to-end order traceability.',
-      ],
+      ['The system manages finished goods picking and packing operations based on predefined packing slips, supporting both mobile device and on-screen operations. It facilitates carton identification label generation with barcodes and QR codes to enable efficient transaction tracking, packing verification, and inventory movement control. This enhances operational efficiency, inventory accuracy, and end-to-end order fulfilment traceability.'],
     features: [
       'Pre-Packing Slip-Based Picking Instruction & Management',
-      'Finished Goods Picking Management',
-      'Finished Goods Packing (Carton) & Content Management',
-      'Carton Identification Label Generation & Printing',
-      'Barcode & QR Code Generation, Scanning & Verification',
-      'Warehouse Location Transfer & Confirmation',
+      'Finished Goods Packing & Pack Content Management',
+      'Pack (Carton/Hanger) Identification Label Generation with Barcode/QR Code',
       'Mobile PDA & Handheld Scanner Operations',
-      'Real-Time Picking & Packing Status Tracking',
       'Packing Completion & Packing Slip Fulfilment Confirmation',
       'Finished Goods Inventory Pack Transaction Updates',
     ],
@@ -851,11 +856,11 @@ export const apparelModulesData: ApparelModuleDetail[] = [
     title:
       'Streamlines finished goods picking and packing operations based on predefined packing slips and customer order requirements.',
   },
-  {
-    icon: ListChecks,
-    title:
-      'Improves picking accuracy through order-based picking instructions and quantity verification.',
-  },
+  // {
+  //   icon: ListChecks,
+  //   title:
+  //     'Improves picking accuracy through order-based picking instructions and quantity verification.',
+  // },
   {
     icon: ScanBarcode,
     title:
@@ -864,7 +869,7 @@ export const apparelModulesData: ApparelModuleDetail[] = [
   {
     icon: Boxes,
     title:
-      'Simplifies carton packing and consolidation while ensuring accurate carton-wise packing details and quantity records.',
+      'Enhances operational productivity, overall process control and efficiency.',
   },
   {
     icon: Tag,
@@ -881,11 +886,11 @@ export const apparelModulesData: ApparelModuleDetail[] = [
     title:
       'Provides real-time visibility into picking and packing progress, order fulfilment status, and outstanding quantities.',
   },
-  {
-    icon: TrendingUp,
-    title:
-      'Improves productivity, operational control, and order fulfilment accuracy.',
-  },
+  // {
+  //   icon: TrendingUp,
+  //   title:
+  //     'Improves productivity, operational control, and order fulfilment accuracy.',
+  // },
 ]
   },
   {
@@ -934,46 +939,47 @@ export const apparelModulesData: ApparelModuleDetail[] = [
         title: 'Order Release & Stock Allocation',
       },
     ],
+    workflowImage: finishGoodOverview,
     keyBenefits: [
   {
-    icon: Warehouse,
+    icon: Eye,
     title:
-      'Provides accurate, real-time visibility into finished goods stock levels, availability, and inventory status across warehouse locations.',
+      'Provides real-time visibility into finished goods stock levels, availability, and warehouse inventory status.',
   },
   {
     icon: QrCode,
     title:
-      'Automates finished goods identification and inventory tracking through barcode/QR code and smart scanning devices.',
+      'Improves inventory accuracy through barcode/QR code identification and automated stock tracking.',
   },
   {
     icon: Grid,
     title:
-      'Optimizes warehouse space utilization through structured storage allocation, bin location management, and intelligent put-away operations.',
+      'Optimizes warehouse space utilization through structured storage allocation and intelligent put-away operations.',
   },
   {
     icon: GitBranch,
     title:
-      'Ensures end-to-end finished goods traceability from production completion and quality inspection through warehouse storage and dispatch.',
+      'Ensures end-to-end finished goods traceability from production completion to warehouse storage and dispatch.',
+  },
+  {
+    icon: Smartphone,
+    title:
+      'Enhances warehouse productivity through mobile PDA operations and automated inventory transactions.',
   },
   {
     icon: Plug,
     title:
-      'Enables seamless data exchange and coordinated business operations through integration with third-party applications and other enterprise systems.',
-  },
-  {
-    icon: Zap,
-    title:
-      'Enhances warehouse productivity by reducing manual processes through automated inventory transactions, mobile PDA operations, and real-time stock updates.',
+      'Enables seamless integration with third-party applications and enterprise systems.',
   },
   {
     icon: AlertCircle,
     title:
-      'Identifies stock discrepancies, inventory ageing, and potential storage issues early to enable proactive corrective actions.',
+      'Supports early identification of stock discrepancies, inventory ageing, and storage issues.',
   },
   {
     icon: ClipboardCheck,
     title:
-      'Maintains accurate inventory transaction records, quality inspection results, and finished goods status information to support audit requirements and quality compliance.',
+      'Maintains accurate inventory records and quality information to support audits and compliance.',
   },
 ]
     
@@ -991,42 +997,50 @@ export const apparelModulesData: ApparelModuleDetail[] = [
     textCards: [
       {
         title: 'Pre-Shipment Packing Slip Preparation',
-        image: 'https://picsum.photos/seed/fg-step-1/200/140',
+        // image: 'https://picsum.photos/seed/fg-step-1/200/140',
+        image: dispatchShipping1,
         description: 'Create packing slips for upcoming shipments.',
       },
       {
         title: 'FG Allocation & Availability Verification',
-        image: 'https://picsum.photos/seed/fg-step-2/200/140',
+        image: dispatchShipping2,
+        // image: 'https://picsum.photos/seed/fg-step-2/200/140',        
         description: 'Confirm FG availability and allocate stock.',
       },
       {
         title: 'Packing Slip Finalization & Shipment Verification',
-        image: 'https://picsum.photos/seed/fg-step-3/200/140',
+        image: dispatchShipping3,
+        // image: 'https://picsum.photos/seed/fg-step-3/200/140',        
         description: 'Finalize packing slips and verify shipment details.',
       },
       {
         title: 'Shipment Loading & Quantity Confirmation',
-        image: 'https://picsum.photos/seed/fg-step-4/200/140',
+        image: dispatchShipping4,
+        // image: 'https://picsum.photos/seed/fg-step-4/200/140',        
         description: 'Load goods and confirm shipped quantities.',
       },
       {
         title: 'Shipment Completion & Dispatch Confirmation',
-        image: 'https://picsum.photos/seed/fg-step-5/200/140',
+        image: dispatchShipping5,
+        // image: 'https://picsum.photos/seed/fg-step-5/200/140',        
         description: 'Confirm shipment and update dispatch status.',
       },
       {
         title: 'FG Inventory Update',
-        image: 'https://picsum.photos/seed/fg-step-6/200/140',
+        image: dispatchShipping6,
+        // image: 'https://picsum.photos/seed/fg-step-6/200/140',        
         description: 'Update FG inventory based on actual shipped quantities.',
       },
       {
         title: 'Shipping Documentation Management',
-        image: 'https://picsum.photos/seed/fg-step-7/200/140',
+        image: dispatchShipping7,
+        // image: 'https://picsum.photos/seed/fg-step-7/200/140',        
         description: 'Prepare and manage shipping documents (e.g. B/L, C/O).',
       },
       {
         title: 'Commercial Invoice Generation',
-        image: 'https://picsum.photos/seed/fg-step-8/200/140',
+        image: dispatchShipping8,
+        // image: 'https://picsum.photos/seed/fg-step-8/200/140',        
         description: 'Generate commercial invoice for the shipment.',
       },
     ],

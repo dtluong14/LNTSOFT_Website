@@ -20,6 +20,15 @@ import worknoteBanner from '../../assets/components/industryPage/Worknote/banner
 export default function ApparelSection() {
   // 7 Điểm chạm công nghệ cốt lõi - Tối giản chữ, tôn vinh hình ảnh banner thực tế của từng trang con
   const highlights = [
+    
+    {
+      id: 'smart-planner',
+      name: 'SMART PLANNER',
+      subtitle: 'Production Scheduling & Capacity',
+      slug: '/industry/smart-planner',
+      image: smartPlannerBanner,
+      available: true,
+    },
     {
       id: 'ai-suite',
       name: 'AI SUITE',
@@ -29,11 +38,12 @@ export default function ApparelSection() {
       available: true,
     },
     {
-      id: 'smart-planner',
-      name: 'SMART PLANNER',
-      subtitle: 'Production Scheduling & Capacity',
-      slug: '/industry/smart-planner',
-      image: smartPlannerBanner,
+      id: 'smart-warehouse',
+      name: 'SMART WAREHOUSE',
+      subtitle: 'Mobile Inventory & Warehouse Control',
+      slug: '/industry/smart-warehouse',
+      // TODO: Thay bằng ảnh banner riêng của Smart Warehouse
+      image: smartWarehouseBanner,
       available: true,
     },
     {
@@ -53,14 +63,6 @@ export default function ApparelSection() {
       available: true,
     },
     {
-      id: 'worknote',
-      name: 'WORKNOTE',
-      subtitle: 'Digital Floor Collaboration & Task Tracking',
-      slug: '/industry/worknote',
-      image: worknoteBanner,
-      available: true,
-    },
-    {
       id: 'ai-insight',
       name: 'AI INSIGHT',
       subtitle: 'Executive Analytics & Intelligence',
@@ -70,14 +72,15 @@ export default function ApparelSection() {
       available: true,
     },
     {
-      id: 'smart-warehouse',
-      name: 'SMART WAREHOUSE',
-      subtitle: 'Mobile Inventory & Warehouse Control',
-      slug: '/industry/smart-warehouse',
-      // TODO: Thay bằng ảnh banner riêng của Smart Warehouse
-      image: smartWarehouseBanner,
+      id: 'worknote',
+      name: 'WORKNOTE',
+      subtitle: 'Digital Floor Collaboration & Task Tracking',
+      slug: '/industry/worknote',
+      image: worknoteBanner,
       available: true,
     },
+    
+    
   ]
 
   // 4 Chỉ số cải tiến thực tiễn ban đầu (Độ dài chữ cân đối, không bị lệch hàng)

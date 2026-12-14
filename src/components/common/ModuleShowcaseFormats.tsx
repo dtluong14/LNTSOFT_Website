@@ -46,7 +46,7 @@ export interface ShowcaseModalItem {
   features?: string[]
   functionImage?: string
 
-  // Trên - Phải: Hiện Workflow nếu có workflowSteps, hoặc 1 ảnh Overview nếu dùng workflowImage
+  // Trên - Phải: Hiện Workflow nếu có workflowSteps (kèm ảnh ngang bên dưới nếu có workflowImage), hoặc 1 ảnh Overview nếu chỉ có workflowImage
   workflowTitle?: string
   workflowSteps?: ShowcaseWorkflowStep[]
   workflowImage?: string
@@ -214,54 +214,72 @@ function WorkflowOrImageSection({ item }: { item: ShowcaseModalItem }) {
           </div>
         </div>
       ) : steps.length > 0 ? (
-        <div className="flex-1 rounded-xl bg-surface/80 border border-slate-200/80 px-3 py-3.5 sm:px-4 flex flex-col justify-center gap-4 min-h-[210px]">
-          {rows.map((row, rowIdx) => {
-            const isPrimary = rowIdx % 2 === 0
-            return (
-              <div
-                key={rowIdx}
-                className={`mx-auto w-full grid grid-cols-2 gap-y-3 ${getWorkflowGridClass(row.length)}`}
-              >
-                {row.map((wf, colIdx) => {
-                  const globalIdx = rowIdx * cols + colIdx
-                  const stepNo =
-                    wf.step != null
-                      ? String(wf.step).padStart(2, '0')
-                      : String(globalIdx + 1).padStart(2, '0')
+        <div className="flex-1 flex flex-col gap-2 min-h-0">
+          <div
+            className={`rounded-xl bg-surface/80 border border-slate-200/80 px-3 sm:px-4 flex flex-col justify-center gap-4 ${
+              workflowImg ? 'py-3' : 'flex-1 py-3.5 min-h-[210px]'
+            }`}
+          >
+            {rows.map((row, rowIdx) => {
+              const isPrimary = rowIdx % 2 === 0
+              return (
+                <div
+                  key={rowIdx}
+                  className={`mx-auto w-full grid grid-cols-2 gap-y-3 ${getWorkflowGridClass(row.length)}`}
+                >
+                  {row.map((wf, colIdx) => {
+                    const globalIdx = rowIdx * cols + colIdx
+                    const stepNo =
+                      wf.step != null
+                        ? String(wf.step).padStart(2, '0')
+                        : String(globalIdx + 1).padStart(2, '0')
 
-                  return (
-                    <div key={globalIdx} className="relative flex flex-col items-center text-center px-1.5">
-                      {colIdx > 0 && (
-                        <span
-                          className={`hidden md:block absolute top-4 left-0 right-1/2 h-0.5 ${isPrimary ? 'bg-lnt-blue/25' : 'bg-lnt-navy/25'}`}
-                          aria-hidden="true"
-                        />
-                      )}
-                      {colIdx < row.length - 1 && (
-                        <span
-                          className={`hidden md:block absolute top-4 left-1/2 right-0 h-0.5 ${isPrimary ? 'bg-lnt-blue/25' : 'bg-lnt-navy/25'}`}
-                          aria-hidden="true"
-                        />
-                      )}
-                      <div
-                        className={`relative z-10 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold tabular-nums shadow-xs text-white ${isPrimary ? 'bg-lnt-blue' : 'bg-lnt-navy'}`}
-                      >
-                        {stepNo}
+                    return (
+                      <div key={globalIdx} className="relative flex flex-col items-center text-center px-1.5">
+                        {colIdx > 0 && (
+                          <span
+                            className={`hidden md:block absolute top-4 left-0 right-1/2 h-0.5 ${isPrimary ? 'bg-lnt-blue/25' : 'bg-lnt-navy/25'}`}
+                            aria-hidden="true"
+                          />
+                        )}
+                        {colIdx < row.length - 1 && (
+                          <span
+                            className={`hidden md:block absolute top-4 left-1/2 right-0 h-0.5 ${isPrimary ? 'bg-lnt-blue/25' : 'bg-lnt-navy/25'}`}
+                            aria-hidden="true"
+                          />
+                        )}
+                        <div
+                          className={`relative z-10 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold tabular-nums shadow-xs text-white ${isPrimary ? 'bg-lnt-blue' : 'bg-lnt-navy'}`}
+                        >
+                          {stepNo}
+                        </div>
+                        <div className="mt-1.5 text-[11px] sm:text-xs font-bold text-lnt-navy leading-snug">
+                          {wf.title}
+                        </div>
+                        {wf.description && (
+                          <p className="mt-1 text-[10.5px] text-body-muted leading-snug">
+                            {wf.description}
+                          </p>
+                        )}
                       </div>
-                      <div className="mt-1.5 text-[11px] sm:text-xs font-bold text-lnt-navy leading-snug">
-                        {wf.title}
-                      </div>
-                      {wf.description && (
-                        <p className="mt-1 text-[10.5px] text-body-muted leading-snug">
-                          {wf.description}
-                        </p>
-                      )}
-                    </div>
-                  )
-                })}
+                    )
+                  })}
+                </div>
+              )
+            })}
+          </div>
+
+          {workflowImg && (
+            <div className="flex-1 rounded-xl bg-surface/80 border border-slate-200/80 overflow-hidden">
+              <div className="w-full h-[96px] sm:h-[112px] lg:h-[124px] overflow-hidden bg-background">
+                <img
+                  src={workflowImg}
+                  alt={`${item.fullName} workflow`}
+                  className="h-full w-full object-cover"
+                />
               </div>
-            )
-          })}
+            </div>
+          )}
         </div>
       ) : (
         <div className="flex-1 rounded-xl border border-dashed border-slate-200 bg-surface/50 px-4 py-6 flex flex-col items-center justify-center text-center min-h-[195px]">
