@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -6,6 +6,7 @@ import {
   Sparkles,
   TrendingUp,
   Shirt,
+  X,
 } from 'lucide-react'
 import ApparelArchitectureSuite from '../viewOfHomePage/Industry/ApparelArchitectureSuite'
 import ExploreKeyCapabilities from './ExploreKeyCapabilities'
@@ -18,6 +19,8 @@ import smartFactoryBanner from '../../assets/components/industryPage/Smart_Facto
 import worknoteBanner from '../../assets/components/industryPage/Worknote/banner.png'
 
 export default function ApparelSection() {
+  const [isModalOpen, setIsModalOpen] = useState(false)
+
   // 7 Điểm chạm công nghệ cốt lõi - Tối giản chữ, tôn vinh hình ảnh banner thực tế của từng trang con
   const highlights = [
     
@@ -277,9 +280,20 @@ export default function ApparelSection() {
 
           {/* Dải CTA chân nền xanh */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-white/95">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399] shrink-0" />
-              <span>Ready to transform your garment manufacturing operations with FXPRO?</span>
+            <div className="flex flex-col items-start gap-3">
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(true)}
+                className="inline-flex items-center gap-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 px-4 py-2 text-xs sm:text-sm font-semibold text-white backdrop-blur-sm transition-all cursor-pointer"
+              >
+                <Sparkles size={14} className="text-sky-200" />
+                <span>Garment Washing & Laundry Management Software Solution</span>
+              </button>
+
+              <div className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-white/95">
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399] shrink-0" />
+                <span>Ready to transform your garment manufacturing operations with FXPRO?</span>
+              </div>
             </div>
 
             <Link
@@ -294,6 +308,36 @@ export default function ApparelSection() {
         </div>
 
       </div>
+
+      {isModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4"
+          onClick={() => setIsModalOpen(false)}
+        >
+          <div
+            className="relative w-full max-w-2xl rounded-2xl bg-white p-6 shadow-2xl border border-slate-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+              <h3 className="text-base sm:text-lg font-bold text-lnt-navy">
+                Garment Washing & Laundry Management Software Solution
+              </h3>
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(false)}
+                aria-label="Close modal"
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition-colors"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="py-8 text-center text-sm text-slate-500">
+              Content of Popup will be update later
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

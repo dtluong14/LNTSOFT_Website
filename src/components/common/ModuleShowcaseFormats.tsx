@@ -542,20 +542,7 @@ function BottomSection({
     return <ImageDeck item={item} images={galleryImages} />
   }
 
-  const Icon = item.icon
-  return (
-    <div className="my-1 py-6 flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-surface/60 px-6 text-center">
-      <div className="mb-1.5 flex h-9 w-9 items-center justify-center rounded-xl bg-lnt-blue/10 text-lnt-blue">
-        {Icon ? <Icon size={18} /> : <ImageIcon size={18} />}
-      </div>
-      <div className="text-xs sm:text-sm font-semibold text-title">
-        {item.fullName} — System Screens
-      </div>
-      <p className="mt-0.5 text-xs text-body-muted">
-        Có thể thêm danh sách ảnh (images), Key Benefits (keyBenefits), hoặc thẻ nội dung (textCards).
-      </p>
-    </div>
-  )
+  return null
 }
 
 /**
@@ -602,11 +589,11 @@ export function ModuleShowcaseBody({
 
         {combinedImages.length === 1 ? (
           <div className="flex-1 min-h-0 flex items-center justify-center py-1">
-            <div className="max-h-[240px] sm:max-h-[300px] lg:max-h-[340px] w-fit max-w-full rounded-2xl border border-slate-200/80 bg-surface/75 p-2 flex items-center justify-center overflow-hidden">
+            <div className="w-full rounded-2xl border border-slate-200/80 bg-white p-2.5 sm:p-3 flex items-center justify-center overflow-hidden shadow-xs">
               <img
                 src={combinedImages[0]}
                 alt={`${activeItem.fullName} preview`}
-                className="max-h-[224px] sm:max-h-[284px] lg:max-h-[324px] max-w-full w-auto h-auto object-contain rounded-xl block"
+                className="w-full max-h-[54vh] object-contain rounded-xl block"
               />
             </div>
           </div>

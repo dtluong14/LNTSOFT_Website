@@ -714,8 +714,7 @@ export const apparelModulesData: ApparelModuleDetail[] = [
     url: '#sewing',
     icon: ShieldCheck,
     description: [
-      'A comprehensive sewing production management module designed to streamline and control sewing floor operations, from bundle receipt and team allocation to operation-wise production tracking and completed output management. The system enables real-time monitoring of sewing team performance, work-in-progress (WIP), and production output, while supporting inline/ Endline inspections and sewing quality management to ensure production accuracy and quality compliance.',
-      'It also provides WIP reconciliation, bundle traceability, operator performance and productivity analysis, and real-time shop-floor status monitoring. Upon completion, the system generates batch tags for completed sewing WIP and facilitates seamless transfer to the next production process, ensuring end-to-end production visibility, effective operational control, and on-time production achievement.',
+      'A comprehensive sewing production management solution designed to streamline and control sewing floor operations through real-time monitoring of team performance, work-in-progress (WIP), and production output. The system supports inline and end-line quality inspections, Sewing AQL management, WIP reconciliation, bundle traceability, and operator performance and productivity analysis. It also provides real-time shop-floor visibility and facilitates completed sewing WIP batch tag generation and seamless transfer to the next production process, ensuring efficient production control, accurate tracking, and consistent quality compliance.',
     ],
     features: [
       'Sewing Process Bundle Receipt Acknowledgement',
@@ -741,9 +740,7 @@ export const apparelModulesData: ApparelModuleDetail[] = [
     url: '#washing',
     icon: Droplets,
     description: [
-      'A comprehensive garment washing WIP management solution designed to track and monitor garment movements throughout the washing process. The system facilitates batch tag generation and tracking, ensuring accurate garment identification, process traceability, and effective WIP control.',
-      'It manages garment dispatch to washing operations and the receipt of wash-completed garments, supports digital quality inspections and garment status updates, and facilitates the transfer of quality-accepted garments to the finishing process.',
-      'This ensures end-to-end garment traceability, quality compliance, real-time WIP visibility, and seamless workflow coordination between production processes.',
+      'The system provides end-to-end traceability of garment movements throughout the washing process, from batch identification and dispatch to washing through quality inspection and transfer to finishing. It ensures efficient workflow coordination and real-time visibility into washing production status',
     ],
     images: [washingOverview],
   },
@@ -751,7 +748,7 @@ export const apparelModulesData: ApparelModuleDetail[] = [
     id: 'finishing',
     number: 16,
     lines: ['FINISHING'],
-    fullName: 'Garment Washing Production Tracking & Monitoring',
+    fullName: 'Finishing Production Execution & Control ',
     url: '#finishing',
     icon: Shirt,
     description: [
@@ -769,8 +766,7 @@ export const apparelModulesData: ApparelModuleDetail[] = [
     url: '#shipment',
     icon: PackageCheck,
     description: [
-      'A comprehensive shipment planning solution designed to streamline and control the shipment preparation process, from sales order PO management to shipment scheduling and readiness coordination. The system facilitates shipment PO generation, pre-packing slip management, and shipment scheduling to ensure accurate order allocation and effective shipment planning.',
-      'It also provides shipment readiness monitoring and coordination, enabling teams to track shipment progress, manage delivery commitments, and ensure timely dispatch. This ensures end-to-end shipment visibility, better coordination between sales and warehouse operations, and improved control over customer order fulfilment.',
+      'A comprehensive shipment planning solution designed to streamline and control shipment preparation activities through shipment PO-based pre-packing slip generation and shipment scheduling. It ensures accurate order allocation, efficient shipment coordination, and effective planning to support timely order fulfilment.',
     ],
     features: [
       'Shipment PO Management',
