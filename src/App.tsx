@@ -4,6 +4,7 @@ import HomePage from '@/pages/HomePage'
 import MainLayout from './layouts/MainLayout'
 import ProductPage from './pages/ProductPage'
 import IndustryPage from './pages/IndustryPage'
+import ServicesPage from './pages/ServicesPage'
 import { AISuitePage } from './components/viewOfIndustryPage_AISUITE'
 import { SmartPlannerPage } from './components/viewOfIndustryPage_SmartPlannerPage'
 import { SmartFactoryPage } from './components/viewOfIndustryPage_SmartFactoryPage'
@@ -21,6 +22,7 @@ function App() {
           {/* Homepage default */}
           <Route index element={<HomePage />} />
           <Route path='product' element={<ProductPage />} />
+          <Route path='services' element={<ServicesPage />} />
           <Route path='industry' element={<IndustryPage />} />
           <Route path='industry/ai-suite' element={<AISuitePage />} />
           <Route path='industry/smart-planner' element={<SmartPlannerPage />} />

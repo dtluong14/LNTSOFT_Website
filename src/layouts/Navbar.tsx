@@ -24,6 +24,7 @@ interface NavDropdownConfig {
   to: string
   title: string
   tagline: string
+  hasDrawer?: boolean
   categories: NavMenuCategory[]
   isPage?: boolean
 }
@@ -37,14 +38,17 @@ const NAV_DROPDOWNS: NavDropdownConfig[] = [
     title: 'Products & Extension Platforms',
     tagline: 'LNTBOOST Cloud ERP Suite & Featured Add-On Solutions',
     categories: productCategories,
+    hasDrawer: true
   },
   {
     id: 'services',
     label: 'SERVICES',
     to: '/services',
+    isPage: true,
     title: 'Implementation & Consultancy Services',
     tagline: 'End-to-end consulting, technical readiness, and 24/7 SLA',
-    categories: serviceCategories,
+    // categories: serviceCategories,
+    categories: [],
   },
   {
     id: 'industries',
@@ -53,7 +57,8 @@ const NAV_DROPDOWNS: NavDropdownConfig[] = [
     isPage: true,
     title: 'Industry-Specific Engineering',
     tagline: 'Streamline Operations. Optimize Production. Empower Growth.',
-    categories: industryCategoriesData,
+    // categories: industryCategoriesData,
+    categories: [],
   },
 ]
 
@@ -76,6 +81,7 @@ interface NavDrawerProps {
 
 function NavDrawer({ config, onItemClick, onClose, onMouseEnter, onMouseLeave }: NavDrawerProps) {
   const { title, tagline, categories } = config
+  if (!categories || categories.length === 0) return null
   const hasSubItems = categories.some((c) => c.items && c.items.length > 0)
   const [activeParentId, setActiveParentId] = useState<string | null>(
     () => (hasSubItems ? categories[0]?.id ?? null : null)
@@ -394,10 +400,18 @@ export function Navbar() {
     setActiveMenu(null)
   }
 
-  const openMenu = (menu: DropdownKey) => {
-    clearHoverTimeout()
-    setActiveMenu(menu)
+  // const openMenu = (menu: DropdownKey) => {
+  //   clearHoverTimeout()
+  //   setActiveMenu(menu)
+  // }
+  const openMenu = (item: NavDropdownConfig) => {
+  clearHoverTimeout()
+  if (item.hasDrawer && item.categories && item.categories.length > 0) {
+    setActiveMenu(item.id)
+  } else {
+    setActiveMenu(null)
   }
+}
 
   const scheduleCloseMenu = () => {
     clearHoverTimeout()
@@ -449,10 +463,15 @@ export function Navbar() {
     goTo(`/#${targetId}`)
   }
 
-  const activeDropdownConfig = activeMenu
-    ? NAV_DROPDOWNS.find((item) => item.id === activeMenu)
-    : undefined
+  // const activeDropdownConfig = activeMenu
+  //   ? NAV_DROPDOWNS.find((item) => item.id === activeMenu)
+  //   : undefined
 
+  const activeDropdownConfig = activeMenu
+  ? NAV_DROPDOWNS.find(
+      (item) => item.id === activeMenu && item.hasDrawer && (item.categories?.length ?? 0) > 0
+    )
+  : undefined
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div
@@ -476,22 +495,41 @@ export function Navbar() {
                 (pathname === item.to || pathname.startsWith(`${item.to}/`))
 
               return (
+                // <Link
+                //   key={item.id}
+                //   to={item.to}
+                //   onMouseEnter={() => openMenu(item.id)}
+                //   onClick={() => handleLinkClick(item.to)}
+                //   className={`group flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold tracking-wide transition-colors ${
+                //     isSelected || isOpen ? 'bg-lnt-blue/10 text-lnt-blue' : 'text-body hover:text-lnt-blue'
+                //   }`}
+                // >
+                //   <span>{item.label}</span>
+                //   <ChevronDown
+                //     size={15}
+                //     className={`transition-transform duration-200 ${
+                //       isOpen ? 'rotate-180 text-lnt-blue' : 'text-body-muted'
+                //     }`}
+                //   />
+                // </Link>
                 <Link
                   key={item.id}
                   to={item.to}
-                  onMouseEnter={() => openMenu(item.id)}
+                  onMouseEnter={() => openMenu(item)}
                   onClick={() => handleLinkClick(item.to)}
                   className={`group flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold tracking-wide transition-colors ${
                     isSelected || isOpen ? 'bg-lnt-blue/10 text-lnt-blue' : 'text-body hover:text-lnt-blue'
                   }`}
                 >
                   <span>{item.label}</span>
-                  <ChevronDown
-                    size={15}
-                    className={`transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-lnt-blue' : 'text-body-muted'
-                    }`}
-                  />
+                  {item.hasDrawer && (
+                    <ChevronDown
+                      size={15}
+                      className={`transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-lnt-blue' : 'text-body-muted'
+                      }`}
+                    />
+                  )}
                 </Link>
               )
             })}

@@ -17,6 +17,8 @@ import smartPlannerBanner from '../../assets/components/industryPage/Smart_Plann
 import smartQMSBanner from '../../assets/components/industryPage/Smart_QMS/banner.png'
 import smartFactoryBanner from '../../assets/components/industryPage/Smart_Factory/banner.png'
 import worknoteBanner from '../../assets/components/industryPage/Worknote/banner.png'
+import garmentWashingCta from '../../assets/components/industryPage/More/Garment.png'
+import apparelImage from '@/assets/components/industryPage/More/ApparelERP.png'
 
 export default function ApparelSection() {
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -139,9 +141,10 @@ export default function ApparelSection() {
           {/* 1. KHUNG ẢNH TOÀN CẢNH NỀN RỘNG (WIDE HORIZON IMAGE) */}
           <div className="relative w-full h-[460px] sm:h-[500px] lg:h-[540px] overflow-hidden">
             <img
-              src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1200&q=80"
+              // src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1200&q=80"
+              src={apparelImage}
               alt="FXPRO Apparel ERP & MES Smart Factory Operation"
-              className="w-full h-full object-cover object-center lg:object-right transition-transform duration-1000 ease-out group-hover:scale-105"
+              className="w-full h-full object-center lg:object-right transition-transform duration-1000 ease-out group-hover:scale-105"
             />
             {/* Gradient phủ nhẹ để hòa sắc tự nhiên và tạo độ tương phản */}
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent lg:bg-gradient-to-r lg:from-slate-950/50 lg:via-slate-950/10 lg:to-transparent pointer-events-none" />
@@ -284,25 +287,36 @@ export default function ApparelSection() {
               <button
                 type="button"
                 onClick={() => setIsModalOpen(true)}
-                className="inline-flex items-center gap-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 px-4 py-2 text-xs sm:text-sm font-semibold text-white backdrop-blur-sm transition-all cursor-pointer"
+                aria-label="Open Garment Washing & Laundry Management Software Solution"
+                className="group relative inline-flex items-center transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:drop-shadow-[0_12px_24px_rgba(56,189,248,0.45)] active:scale-[0.98] cursor-pointer"
               >
-                <Sparkles size={14} className="text-sky-200" />
-                <span>Garment Washing & Laundry Management Software Solution</span>
+                <img
+                  src={garmentWashingCta}
+                  alt="Garment Washing & Laundry Management Software Solution"
+                  className="w-full max-w-[320px] sm:max-w-[520px] h-auto object-contain transition-all duration-300 group-hover:brightness-105"
+                />
+                <span className="pointer-events-none absolute -bottom-1.5 right-4 inline-flex items-center gap-1 rounded-full bg-lnt-navy/90 px-2.5 py-0.5 text-[11px] font-semibold text-white shadow-md ring-1 ring-white/25 transition-all duration-300 group-hover:bg-lnt-blue group-hover:translate-x-0.5">
+                  <span>View Details</span>
+                  <ArrowUpRight size={10} />
+                </span>
               </button>
 
+              
+            </div>
+            <div className='flex flex-col items-center gap-4'>
               <div className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-white/95">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399] shrink-0" />
                 <span>Ready to transform your garment manufacturing operations with FXPRO?</span>
               </div>
-            </div>
-
-            <Link
+              <Link
               to="/#contact"
               className="btn-brand-primary group w-full sm:w-auto bg-lnt-navy hover:bg-lnt-blue-dark border border-white/20 shadow-xl shrink-0"
             >
               <span>Request Apparel Case Study</span>
               <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
+            </div>
+            
           </div>
 
         </div>

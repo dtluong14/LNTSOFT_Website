@@ -21,8 +21,8 @@ const quickLinks = [
 const contactItems = [
   {
     icon: MapPin,
-    text: '123 Business Avenue, Ho Chi Minh City, Vietnam',
-    href: undefined,
+    text: 'Lot T2-4, D1 Street, SaiGon Hi Tech-Park, Tang Nhon Phu, HCMC',
+    href: 'https://www.google.com/maps?um=1&ie=UTF-8&fb=1&gl=vn&sa=X&geocode=KaNqglRHJ3UxMfvQnOO-XqgQ&daddr=L%C3%B4+T2-4,+%C4%90.+D1,+T%C4%83ng+Nh%C6%A1n+Ph%C3%BA,+H%E1%BB%93+Ch%C3%AD+Minh+70000',
   },
   {
     icon: Phone,
@@ -158,11 +158,11 @@ function Contact() {
               {contactItems.map((item) => {
                 const Icon = item.icon
                 const content = (
-                  <div className="flex items-start gap-3">
+                  <div className="flex items-center gap-3">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1273eb] text-white shadow-sm">
                       <Icon size={16} />
                     </span>
-                    <span className="pt-1 text-sm leading-snug text-slate-300">
+                    <span className="text-sm leading-snug text-slate-300">
                       {item.text}
                     </span>
                   </div>
